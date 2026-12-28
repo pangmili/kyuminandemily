@@ -161,38 +161,45 @@ button,[role="button"],a.btn{min-height:44px}
    address moved up onto the photo at Kyumin's request; there is
    no longer an address line below the photo). Measured on
    date.jpg for that panel: the chair-rail grooves end at y≈20.2%
-   of the height; her hair's right edge is ≤68.5% at the top
-   lines' height (y≈22–33%), reaching its 70.2% extreme only at
-   the ponytail, y≈42%; her dress's top edge at x≈82% is y≈53.5%,
-   sloping down to the right (≈60% at x≈86%, ≈73% at x≈90%).
+   of the height; her hair's right edge, scanned row by row, is
+   ≤67.7% of the width at y≈21–26%, ≤69.2% at y≈26–33%, ≤69.5%
+   at y≈33–37.5%, and reaches its 70.2% extreme only in the
+   ponytail band y≈37.5–44%; her dress's top edge at x≈82% is
+   y≈53.5%, sloping down to the right.
    Advance widths from the real Great Vibes TTF: "04.23.2027"
    3.64em, "At Chateau Bellevue" 6.74em, "708 Nueces St, Austin,
-   TX" 9.65em. CLEARANCE FIX (Kyumin: "Text is too close to
-   Emily" — the venue line's left edge sat ≈1–3% of the width
-   from her hair and the address line's "708" nearly touched the
-   ponytail): the group now ends at the shared right edge
-   x≈97.5% (right:4.5% → 2.5%) and every line is a step smaller,
-   so even at +5% rendering tolerance the ink starts at ≈85.8%
-   (date 3.05cqw → ≈11.7cqw), ≈76.6% (venue 2.95cqw → ≈20.9cqw)
-   and ≈77.0% (address 2.02cqw → ≈20.5cqw) — a ≥6.8%-of-width
-   gap (≈22px at 320px, ≈29px at 430px) between the closest ink
-   and her hair/ponytail at every line's height.
-   STACK GEOMETRY (top:21.5%): date ink at y≈21.7–27.0% — ≈1.5%
-   of the height (≈3.2px at 360px) below the rail's bottom edge,
-   ≥2.4px even at the 1.5px float drift's worst upward reach;
-   the smaller stack ends higher than before: address ink ends
-   at ≈38.3% of the height, ≥15% (≈33px at 360px) above her
-   dress at x≈82%; the rule ends at ≈40.4%. The rule
-   right-aligns with the text (margin-left:auto) so the whole
-   group shares one right edge. The left pocket stays gone:
-   no rule, no placeholder on the groom's side. */
-.date-side{position:absolute;text-align:right;font-family:"Great Vibes",cursive;font-weight:400;line-height:1.15;text-shadow:0 0 8px rgba(250,247,240,.85),0 0 18px rgba(250,247,240,.65),0 1px 3px rgba(250,247,240,.8)}
+   TX" 9.65em.
+   SIZE-UP PASS (Kyumin: the pulled-back text was "too small and
+   hard to read — especially the address"): an earlier clearance
+   fix had shrunk the group (address 2.02cqw) to buy a ≥6.8%
+   gap from her hair. The gap budget is now spent on size
+   instead: the stack sits a step higher (top 21.5% → 21.1%,
+   line-height 1.15 → 1.1, tighter line margins) so the enlarged
+   address line's ink ends at y≈37.3% of the height — just above
+   the ponytail's widest band — and every line grows, the
+   address most of all (2.02 → 2.3cqw, +14%; date 3.05 → 3.2cqw;
+   venue 2.95 → 3.1cqw). At +5% rendering tolerance the ink
+   starts at ≈85.3% (date → ≈12.2cqw), ≈75.6% (venue →
+   ≈21.9cqw) and ≈74.2% (address → ≈23.3cqw) against hair at
+   ≤69.2% / ≤69.2% / ≤69.5% at those lines' heights — gaps of
+   ≥16%, ≥6.4% and ≥4.7% of the width (≈15px at 320px, ≈20px
+   at 430px for the closest line), still a clear visible gap at
+   every line, never a graze.
+   STACK GEOMETRY (top:21.1%): date ink at y≈21.2–26.4% — ≈1.0%
+   of the height (≈2.1px at 320px) below the rail's bottom edge,
+   ≥1.2px even at the float drift's worst upward reach (0.83px);
+   address ink ends at ≈37.3% of the height, ≥16% (≈35px at
+   360px) above her dress at x≈82%; the rule ends at ≈39.2%.
+   The rule right-aligns with the text (margin-left:auto) so
+   the whole group shares one right edge. The left pocket stays
+   gone: no rule, no placeholder on the groom's side. */
+.date-side{position:absolute;text-align:right;font-family:"Great Vibes",cursive;font-weight:400;line-height:1.1;text-shadow:0 0 8px rgba(250,247,240,.85),0 0 18px rgba(250,247,240,.65),0 1px 3px rgba(250,247,240,.8)}
 .date-side span{display:block;white-space:nowrap}
-.date-side.group{right:2.5%;width:auto;top:21.5%;color:#2E2A24}
-.date-side .daterow{font-size:20px;font-size:3.05cqw}
-.date-side .venue{font-size:19px;font-size:2.95cqw;margin-top:1.1cqw}
-.date-side .addrline{font-size:13px;font-size:2.02cqw;margin-top:.9cqw}
-.date-side .rule{width:26px;height:1px;background:var(--gold);margin:1.2cqw 0 0 auto;box-shadow:0 0 6px rgba(250,247,240,.9)}
+.date-side.group{right:2.5%;width:auto;top:21.1%;color:#2E2A24}
+.date-side .daterow{font-size:21px;font-size:3.2cqw}
+.date-side .venue{font-size:20px;font-size:3.1cqw;margin-top:.75cqw}
+.date-side .addrline{font-size:15px;font-size:2.3cqw;margin-top:.6cqw}
+.date-side .rule{width:30px;height:1px;background:var(--gold);margin:1.1cqw 0 0 auto;box-shadow:0 0 6px rgba(250,247,240,.9)}
 /* Website pointer line under the buttons — travel, parking and
    hotel details live on the wedding website, not the invitation */
 .sec .gtk-line{font-family:"Cormorant Garamond",Georgia,serif;font-size:16.5px;font-weight:400;line-height:1.55;color:var(--ink2);margin:10px 0;max-width:none}
