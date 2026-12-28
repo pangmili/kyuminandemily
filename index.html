@@ -312,7 +312,7 @@ a.btn:active{transform:scale(.98);box-shadow:var(--shadow-soft)}
 .quiet-line span{display:block;white-space:nowrap}
 .quiet-links{margin-top:22px;display:inline-flex;flex-direction:column;gap:3px;align-items:stretch;text-align:left}
 .pay-row{display:flex;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:nowrap}
-.pay-label{font-family:"Jost",sans-serif;font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:500;color:var(--gold);width:60px;flex:none}
+.pay-label{font-family:"Jost",sans-serif;font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:500;color:var(--gold);width:68px;flex:none;white-space:nowrap}
 .pay-handle{font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;font-weight:500;letter-spacing:.01em;color:var(--ink);white-space:nowrap}
 a.pay-handle{text-decoration:none;padding:2px 0;border-bottom:1px solid var(--line);transition:border-color .25s ease}
 @media(hover:hover){a.pay-handle:hover{border-color:var(--gold)}}
@@ -375,14 +375,18 @@ a.btn.gold{background:var(--gold);border-color:var(--gold);color:#FFF9EE;box-sha
    Verified from real Cormorant Garamond metrics + 5% tolerance:
    the longest gift line ("but every kindness is appreciated.",
    13.05em of ink) is 248px at 19px, 261px at +5%, inside the
-   280px available at 320px; the Zelle row (50px label + 153px
-   handle at 17px + 42px copy button + gaps) totals ≈261px. */
+   280px available at 320px; the Zelle row (62px label + 153px
+   handle at 17px + 42px copy button + gaps) totals ≈273px.
+   The label column must fit "VENMO" on one line: at 11px Jost
+   with .28em tracking it measures ≈55px (≈58px at +5%), so the
+   old 50px small-phone width broke it after the "N" — it is now
+   62px here, 68px above, and nowrap as a hard guarantee. */
 @media (max-width:380px){
 .sec{padding-left:22px;padding-right:22px}
 .greet-plain{padding-left:30px;padding-right:30px}
 .quiet{padding-left:20px;padding-right:20px}
 .pay-row{gap:8px}
-.pay-label{width:50px}
+.pay-label{width:62px}
 .pay-handle{font-size:17px}
 .copybtn{padding:6px 10px}
 }
@@ -520,6 +524,8 @@ a.btn.gold{background:var(--gold);border-color:var(--gold);color:#FFF9EE;box-sha
 
 <script src="photos-1.js"></script>
 <script src="photos-2.js"></script>
+<script src="photos-3.js"></script>
+<script src="photos-4.js"></script>
 <script>
 /* The album, grouped by setting — minus the five photos already used as
    section photos elsewhere in the invitation, so nothing appears twice:
