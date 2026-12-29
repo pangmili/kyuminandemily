@@ -723,5 +723,195 @@ if(!reduced){
  fadeUpdate();
 }
 </script>
+<!-- RSVP MODAL: styles -->
+<style>
+.rsvp-overlay{position:fixed;inset:0;background:rgba(51,48,43,.55);backdrop-filter:blur(3px);z-index:200;display:none;align-items:flex-end;justify-content:center}
+.rsvp-overlay.open{display:flex}
+.rsvp-panel{background:#FFF9EE;color:#33302B;width:100%;max-width:440px;max-height:92vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:26px 24px 30px;box-shadow:0 -12px 44px rgba(51,48,43,.28);font-family:"Cormorant Garamond",Georgia,serif;position:relative;animation:rsvpUp .28s ease}
+@keyframes rsvpUp{from{transform:translateY(26px);opacity:.4}to{transform:translateY(0);opacity:1}}
+@media(min-width:560px){.rsvp-overlay{align-items:center}.rsvp-panel{border-radius:22px}}
+.rsvp-close{position:absolute;top:10px;right:14px;background:none;border:none;font-size:30px;line-height:1;color:#9A917F;cursor:pointer;padding:6px}
+.rsvp-title{font-family:"Great Vibes",cursive;font-size:44px;text-align:center;color:#A98B4F;margin:2px 0 0;font-weight:400}
+.rsvp-sub{text-align:center;font-size:18px;color:#5C564E;margin:2px 0 20px}
+.rsvp-label{display:block;font-family:"Jost",sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#5C564E;margin:14px 0 6px}
+.rsvp-input,.rsvp-select{width:100%;box-sizing:border-box;font-family:"Cormorant Garamond",serif;font-size:18px;color:#33302B;background:#fff;border:1px solid #DDD2BE;border-radius:10px;padding:11px 13px;appearance:none}
+.rsvp-input:focus,.rsvp-select:focus{outline:2px solid #C6A86A;outline-offset:1px;border-color:#C6A86A}
+.rsvp-btn{display:block;width:100%;margin-top:20px;background:#C6A86A;color:#FFFDF8;border:none;border-radius:999px;padding:13px 20px;font-family:"Jost",sans-serif;font-size:15px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.rsvp-btn:hover{background:#A98B4F}
+.rsvp-btn[disabled]{opacity:.55;cursor:wait}
+.rsvp-btn.ghost{background:transparent;color:#A98B4F;border:1px solid #C6A86A}
+.rsvp-error{display:none;background:#F9ECEC;border:1px solid #E3C4C4;color:#7A3434;border-radius:10px;padding:11px 13px;font-size:17px;margin-top:16px}
+.rsvp-help{font-size:16px;color:#9A917F;text-align:center;margin-top:12px}
+.rsvp-member{border:1px solid #E9E2D6;background:#FAF7F2;border-radius:14px;padding:14px 16px;margin-top:12px}
+.rsvp-member .nm{font-size:21px;font-weight:600}
+.rsvp-member .st{font-size:16px;color:#5C564E;margin-top:1px}
+.rsvp-member .st b{color:#A98B4F;font-weight:600}
+.rsvp-mini{margin-top:10px;background:#fff;border:1px solid #C6A86A;color:#A98B4F;border-radius:999px;padding:8px 18px;font-family:"Jost",sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.rsvp-seg{display:flex;gap:10px;margin-top:6px}
+.rsvp-seg label{flex:1;border:1px solid #DDD2BE;background:#fff;border-radius:999px;padding:11px 6px;text-align:center;font-size:17px;cursor:pointer}
+.rsvp-seg input{position:absolute;opacity:0;pointer-events:none}
+.rsvp-seg label:has(input:checked){background:#C6A86A;border-color:#C6A86A;color:#FFFDF8;font-weight:600}
+.rsvp-back{background:none;border:none;color:#A98B4F;font-family:"Jost",sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;padding:4px 0}
+.rsvp-done-note{font-size:18px;color:#5C564E;text-align:center}
+</style>
+<!-- RSVP MODAL: markup -->
+<div class="rsvp-overlay" id="rsvpOverlay" role="dialog" aria-modal="true" aria-label="RSVP">
+  <div class="rsvp-panel">
+    <button class="rsvp-close" id="rsvpClose" aria-label="Close">&times;</button>
+
+    <div id="rsvpViewFind">
+      <h3 class="rsvp-title">RSVP</h3>
+      <p class="rsvp-sub">Please respond by March 10, 2027.<br>Enter your name to find your invitation.</p>
+      <label class="rsvp-label" for="rsvpFirst">First name</label>
+      <input class="rsvp-input" id="rsvpFirst" type="text" autocomplete="given-name" placeholder="First name">
+      <label class="rsvp-label" for="rsvpLast">Last name</label>
+      <input class="rsvp-input" id="rsvpLast" type="text" autocomplete="family-name" placeholder="Last name">
+      <div class="rsvp-error" id="rsvpFindError"></div>
+      <button class="rsvp-btn" id="rsvpFindBtn">Find my invitation</button>
+      <p class="rsvp-help">Please use your English name — first and last.</p>
+    </div>
+
+    <div id="rsvpViewParty" style="display:none">
+      <h3 class="rsvp-title">Welcome</h3>
+      <p class="rsvp-sub" id="rsvpPartySub">Your party</p>
+      <div id="rsvpMembers"></div>
+      <div class="rsvp-error" id="rsvpPartyError"></div>
+      <button class="rsvp-btn" id="rsvpDoneBtn">Done</button>
+      <p class="rsvp-help">You can answer for anyone in your party — and anyone can come back later to answer or change their own.</p>
+    </div>
+
+    <div id="rsvpViewPerson" style="display:none">
+      <button class="rsvp-back" id="rsvpBackBtn">&larr; Back to party</button>
+      <h3 class="rsvp-title" id="rsvpPersonName" style="font-size:36px;margin-top:8px">Guest</h3>
+      <span class="rsvp-label">Can you celebrate with us?</span>
+      <div class="rsvp-seg" id="rsvpAttSeg">
+        <label><input type="radio" name="rsvpAtt" value="Yes">Joyfully Accept</label>
+        <label><input type="radio" name="rsvpAtt" value="No">Regretfully Decline</label>
+      </div>
+      <label class="rsvp-label" for="rsvpDietary">Any dietary restrictions we should know about?</label>
+      <select class="rsvp-select" id="rsvpDietary">
+        <option value="">Please choose…</option>
+        <option>No restrictions</option>
+        <option>Seafood</option>
+        <option>Chicken</option>
+        <option>Beef</option>
+        <option>Lamb</option>
+        <option>I'm vegan</option>
+        <option>I'm vegetarian</option>
+        <option>Other</option>
+      </select>
+      <label class="rsvp-label" for="rsvpPreferred">What name would you like us to use for you? <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
+      <input class="rsvp-input" id="rsvpPreferred" type="text" placeholder="For your place card">
+      <p class="rsvp-help" style="text-align:left;margin-top:8px">Leave blank and we'll use the name above.</p>
+      <div class="rsvp-error" id="rsvpPersonError"></div>
+      <button class="rsvp-btn" id="rsvpSaveBtn">Save response</button>
+    </div>
+
+    <div id="rsvpViewDone" style="display:none">
+      <h3 class="rsvp-title">Thank you!</h3>
+      <p class="rsvp-done-note">Your response has been saved.<br>You can update it any time before March 10, 2027 — just open RSVP and enter your name again.</p>
+      <button class="rsvp-btn" id="rsvpFinishBtn">Close</button>
+    </div>
+
+  </div>
+</div>
+<!-- RSVP MODAL: logic -->
+<script>
+(function(){
+  var EP = "https://script.google.com/macros/s/AKfycbyU-p5NDK85mgx89tmwMdkhaGf8ytnm6Qoq81QFYghv2pQ_Pna8vB25Rzfx0OsO-6qi/exec";
+  var overlay = document.getElementById('rsvpOverlay');
+  if (!overlay) return;
+  var views = {find:'rsvpViewFind', party:'rsvpViewParty', person:'rsvpViewPerson', done:'rsvpViewDone'};
+  var party = [], partyName = '', current = null;
+
+  function show(name){
+    Object.keys(views).forEach(function(k){ document.getElementById(views[k]).style.display = (k===name?'block':'none'); });
+  }
+  function open(){ overlay.classList.add('open'); document.body.style.overflow='hidden'; show('find'); }
+  function close(){ overlay.classList.remove('open'); document.body.style.overflow=''; }
+  function err(id, msg){ var e = document.getElementById(id); if (msg){ e.textContent = msg; e.style.display='block'; } else { e.style.display='none'; } }
+  function post(payload){
+    return fetch(EP, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload)})
+      .then(function(r){ return r.json(); });
+  }
+
+  document.getElementById('rsvpClose').addEventListener('click', close);
+  document.getElementById('rsvpFinishBtn').addEventListener('click', close);
+  overlay.addEventListener('click', function(e){ if (e.target === overlay) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && overlay.classList.contains('open')) close(); });
+  document.querySelectorAll('[data-rsvp-open]').forEach(function(el){
+    el.addEventListener('click', function(e){ e.preventDefault(); open(); });
+  });
+  if (location.hash === '#rsvp-test' || location.hash === '#rsvp') open();
+
+  document.getElementById('rsvpFindBtn').addEventListener('click', function(){
+    var first = document.getElementById('rsvpFirst').value.trim();
+    var last = document.getElementById('rsvpLast').value.trim();
+    err('rsvpFindError', null);
+    if (!first || !last){ err('rsvpFindError', 'Please enter both your first and last name.'); return; }
+    var btn = this; btn.disabled = true; btn.textContent = 'Looking…';
+    post({action:'lookup', first:first, last:last}).then(function(res){
+      btn.disabled = false; btn.textContent = 'Find my invitation';
+      if (!res.ok){ err('rsvpFindError', 'Something went wrong on our end — please try again in a moment.'); return; }
+      if (!res.found){ err('rsvpFindError', "The name you've entered does not match any on the guest list. Please try your English first and last name — or contact Kyumin or Emily and we'll be glad to help."); return; }
+      party = res.party; partyName = res.partyName;
+      renderParty(); show('party');
+    }).catch(function(){
+      btn.disabled = false; btn.textContent = 'Find my invitation';
+      err('rsvpFindError', 'Something went wrong on our end — please try again in a moment.');
+    });
+  });
+
+  function renderParty(){
+    document.getElementById('rsvpPartySub').textContent = partyName === (party[0].first + ' ' + party[0].last) || party.length === 1 ? 'Just you — welcome!' : 'Your party';
+    var wrap = document.getElementById('rsvpMembers'); wrap.innerHTML = '';
+    party.forEach(function(m, i){
+      var div = document.createElement('div'); div.className = 'rsvp-member';
+      var st = m.response ? (m.response.attending === 'Yes' ? '<b>Attending</b> · ' + m.response.dietary : '<b>Declined</b>') : 'No response yet';
+      div.innerHTML = '<div class="nm"></div><div class="st">' + st + '</div>';
+      div.querySelector('.nm').textContent = m.first + ' ' + m.last;
+      var b = document.createElement('button'); b.className = 'rsvp-mini'; b.textContent = m.response ? 'Edit response' : 'Respond';
+      b.addEventListener('click', function(){ openPerson(i); });
+      div.appendChild(b); wrap.appendChild(div);
+    });
+  }
+
+  function openPerson(i){
+    current = i;
+    var m = party[i];
+    document.getElementById('rsvpPersonName').textContent = m.first + ' ' + m.last;
+    var radios = document.querySelectorAll('input[name="rsvpAtt"]');
+    radios.forEach(function(r){ r.checked = m.response ? (r.value === m.response.attending) : false; });
+    document.getElementById('rsvpDietary').value = m.response ? m.response.dietary : '';
+    document.getElementById('rsvpPreferred').value = m.response ? (m.response.preferred || '') : '';
+    err('rsvpPersonError', null);
+    show('person');
+  }
+
+  document.getElementById('rsvpBackBtn').addEventListener('click', function(){ renderParty(); show('party'); });
+  document.getElementById('rsvpDoneBtn').addEventListener('click', function(){ show('done'); });
+
+  document.getElementById('rsvpSaveBtn').addEventListener('click', function(){
+    var m = party[current];
+    var att = document.querySelector('input[name="rsvpAtt"]:checked');
+    var dietary = document.getElementById('rsvpDietary').value;
+    var preferred = document.getElementById('rsvpPreferred').value.trim();
+    err('rsvpPersonError', null);
+    if (!att){ err('rsvpPersonError', 'Please choose Joyfully Accept or Regretfully Decline.'); return; }
+    if (!dietary){ err('rsvpPersonError', 'Please choose a dietary answer — "No restrictions" is fine.'); return; }
+    var btn = this; btn.disabled = true; btn.textContent = 'Saving…';
+    post({action:'submit', responses:[{first:m.first, last:m.last, attending:att.value, dietary:dietary, preferred:preferred}]}).then(function(res){
+      btn.disabled = false; btn.textContent = 'Save response';
+      if (!res.ok){ err('rsvpPersonError', res.error || 'Something went wrong — please try again.'); return; }
+      m.response = {attending:att.value, dietary:dietary, preferred:preferred};
+      renderParty(); show('party');
+    }).catch(function(){
+      btn.disabled = false; btn.textContent = 'Save response';
+      err('rsvpPersonError', 'Something went wrong on our end — please try again in a moment.');
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
