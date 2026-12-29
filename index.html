@@ -754,6 +754,11 @@ if(!reduced){
 .rsvp-seg label:has(input:checked){background:#C6A86A;border-color:#C6A86A;color:#FFFDF8;font-weight:600}
 .rsvp-back{background:none;border:none;color:#A98B4F;font-family:"Jost",sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;padding:4px 0}
 .rsvp-done-note{font-size:18px;color:#5C564E;text-align:center}
+.rsvp-progress{text-align:center;font-family:"Jost",sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#9A917F;margin:10px 0 0}
+.rsvp-badge{display:inline-block;vertical-align:2px;margin-left:8px;font-family:"Jost",sans-serif;font-size:10px;letter-spacing:.14em;padding:3px 9px;border-radius:999px;text-transform:uppercase}
+.rsvp-badge.req{background:#C6A86A;color:#FFFDF8}
+.rsvp-badge.opt{background:transparent;border:1px solid #C6A86A;color:#A98B4F}
+.rsvp-q{font-family:"Cormorant Garamond",serif;font-size:23px;font-weight:600;color:#33302B;margin:16px 0 4px;line-height:1.25}
 </style>
 <!-- RSVP MODAL: markup -->
 <div class="rsvp-overlay" id="rsvpOverlay" role="dialog" aria-modal="true" aria-label="RSVP">
@@ -785,28 +790,45 @@ if(!reduced){
     <div id="rsvpViewPerson" style="display:none">
       <button class="rsvp-back" id="rsvpBackBtn">&larr; Back to party</button>
       <h3 class="rsvp-title" id="rsvpPersonName" style="font-size:36px;margin-top:8px">Guest</h3>
-      <span class="rsvp-label">Can you celebrate with us?</span>
-      <div class="rsvp-seg" id="rsvpAttSeg">
-        <label><input type="radio" name="rsvpAtt" value="Yes">Joyfully Accept</label>
-        <label><input type="radio" name="rsvpAtt" value="No">Regretfully Decline</label>
+      <p class="rsvp-progress" id="rsvpProgress">Question 1 of 3</p>
+
+      <div id="rsvpQ1">
+        <p class="rsvp-q">Can you celebrate with us?<span class="rsvp-badge req">Required</span></p>
+        <div class="rsvp-seg" id="rsvpAttSeg">
+          <label><input type="radio" name="rsvpAtt" value="Yes">Joyfully Accept</label>
+          <label><input type="radio" name="rsvpAtt" value="No">Regretfully Decline</label>
+        </div>
+        <button class="rsvp-btn" id="rsvpQ1Next">Continue</button>
       </div>
-      <label class="rsvp-label" for="rsvpDietary">Any dietary restrictions we should know about?</label>
-      <select class="rsvp-select" id="rsvpDietary">
-        <option value="">Please choose…</option>
-        <option>No restrictions</option>
-        <option>Seafood</option>
-        <option>Chicken</option>
-        <option>Beef</option>
-        <option>Lamb</option>
-        <option>I'm vegan</option>
-        <option>I'm vegetarian</option>
-        <option>Other</option>
-      </select>
-      <label class="rsvp-label" for="rsvpPreferred">What name would you like us to use for you? <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
-      <input class="rsvp-input" id="rsvpPreferred" type="text" placeholder="For your place card">
-      <p class="rsvp-help" style="text-align:left;margin-top:8px">Leave blank and we'll use the name above.</p>
+
+      <div id="rsvpQ2" style="display:none">
+        <p class="rsvp-q">Any dietary restrictions we should know about?<span class="rsvp-badge req">Required</span></p>
+        <select class="rsvp-select" id="rsvpDietary">
+          <option value="">Please choose…</option>
+          <option>No restrictions</option>
+          <option>Seafood</option>
+          <option>Chicken</option>
+          <option>Beef</option>
+          <option>Lamb</option>
+          <option>I'm vegan</option>
+          <option>I'm vegetarian</option>
+          <option>Other</option>
+        </select>
+        <div id="rsvpDietaryOtherWrap" style="display:none">
+          <label class="rsvp-label" for="rsvpDietaryOther">Please specify</label>
+          <input class="rsvp-input" id="rsvpDietaryOther" type="text" placeholder="e.g. peanut allergy, gluten-free…">
+        </div>
+        <button class="rsvp-btn" id="rsvpQ2Next">Continue</button>
+      </div>
+
+      <div id="rsvpQ3" style="display:none">
+        <p class="rsvp-q">What name would you like us to use for you?<span class="rsvp-badge opt">Optional</span></p>
+        <input class="rsvp-input" id="rsvpPreferred" type="text" placeholder="For your place card">
+        <p class="rsvp-help" style="text-align:left;margin-top:8px">This one is up to you — leave it blank and we'll use the name above for your place card.</p>
+        <button class="rsvp-btn" id="rsvpSaveBtn">Save response</button>
+      </div>
+
       <div class="rsvp-error" id="rsvpPersonError"></div>
-      <button class="rsvp-btn" id="rsvpSaveBtn">Save response</button>
     </div>
 
     <div id="rsvpViewDone" style="display:none">
@@ -824,7 +846,7 @@ if(!reduced){
   var overlay = document.getElementById('rsvpOverlay');
   if (!overlay) return;
   var views = {find:'rsvpViewFind', party:'rsvpViewParty', person:'rsvpViewPerson', done:'rsvpViewDone'};
-  var party = [], partyName = '', current = null;
+  var party = [], partyName = '', current = null, page = 1;
 
   function show(name){
     Object.keys(views).forEach(function(k){ document.getElementById(views[k]).style.display = (k===name?'block':'none'); });
@@ -895,34 +917,70 @@ if(!reduced){
     });
   }
 
+  function personPage(n){
+    page = n;
+    [1,2,3].forEach(function(k){ document.getElementById('rsvpQ'+k).style.display = (k===n?'block':'none'); });
+    document.getElementById('rsvpProgress').textContent = 'Question ' + n + ' of 3';
+    document.getElementById('rsvpBackBtn').innerHTML = n === 1 ? '&larr; Back to party' : '&larr; Back';
+    err('rsvpPersonError', null);
+  }
+
   function openPerson(i){
     current = i;
     var m = party[i];
     document.getElementById('rsvpPersonName').textContent = m.first + ' ' + m.last;
     var radios = document.querySelectorAll('input[name="rsvpAtt"]');
     radios.forEach(function(r){ r.checked = m.response ? (r.value === m.response.attending) : false; });
-    document.getElementById('rsvpDietary').value = m.response ? m.response.dietary : '';
+    var diet = m.response ? m.response.dietary : '';
+    var sel = document.getElementById('rsvpDietary');
+    var other = document.getElementById('rsvpDietaryOther');
+    if (diet.indexOf('Other: ') === 0){ sel.value = 'Other'; other.value = diet.slice(7); }
+    else if (diet === 'Other'){ sel.value = 'Other'; other.value = ''; }
+    else { sel.value = diet; other.value = ''; }
+    document.getElementById('rsvpDietaryOtherWrap').style.display = sel.value === 'Other' ? 'block' : 'none';
     document.getElementById('rsvpPreferred').value = m.response ? (m.response.preferred || '') : '';
-    err('rsvpPersonError', null);
+    personPage(1);
     show('person');
   }
 
-  document.getElementById('rsvpBackBtn').addEventListener('click', function(){ renderParty(); show('party'); });
+  document.querySelectorAll('input[name="rsvpAtt"]').forEach(function(r){
+    r.addEventListener('change', function(){ err('rsvpPersonError', null); setTimeout(function(){ personPage(2); }, 240); });
+  });
+  document.getElementById('rsvpQ1Next').addEventListener('click', function(){
+    if (!document.querySelector('input[name="rsvpAtt"]:checked')){ err('rsvpPersonError', 'Please choose Joyfully Accept or Regretfully Decline.'); return; }
+    personPage(2);
+  });
+
+  document.getElementById('rsvpDietary').addEventListener('change', function(){
+    document.getElementById('rsvpDietaryOtherWrap').style.display = this.value === 'Other' ? 'block' : 'none';
+    err('rsvpPersonError', null);
+  });
+  document.getElementById('rsvpQ2Next').addEventListener('click', function(){
+    var dietary = document.getElementById('rsvpDietary').value;
+    if (!dietary){ err('rsvpPersonError', 'This one is required — please choose an answer. "No restrictions" is fine.'); return; }
+    if (dietary === 'Other' && !document.getElementById('rsvpDietaryOther').value.trim()){ err('rsvpPersonError', 'Please tell us a little more in the "Please specify" box, so we can plan for you.'); return; }
+    personPage(3);
+  });
+
+  document.getElementById('rsvpBackBtn').addEventListener('click', function(){
+    if (page > 1){ personPage(page - 1); } else { renderParty(); show('party'); }
+  });
   document.getElementById('rsvpDoneBtn').addEventListener('click', function(){ show('done'); });
 
   document.getElementById('rsvpSaveBtn').addEventListener('click', function(){
     var m = party[current];
     var att = document.querySelector('input[name="rsvpAtt"]:checked');
     var dietary = document.getElementById('rsvpDietary').value;
+    var otherText = document.getElementById('rsvpDietaryOther').value.trim();
     var preferred = document.getElementById('rsvpPreferred').value.trim();
     err('rsvpPersonError', null);
-    if (!att){ err('rsvpPersonError', 'Please choose Joyfully Accept or Regretfully Decline.'); return; }
-    if (!dietary){ err('rsvpPersonError', 'Please choose a dietary answer — "No restrictions" is fine.'); return; }
+    if (!att){ personPage(1); err('rsvpPersonError', 'Please choose Joyfully Accept or Regretfully Decline.'); return; }
+    if (!dietary || (dietary === 'Other' && !otherText)){ personPage(2); err('rsvpPersonError', 'Please complete the dietary question — it is required.'); return; }
     var btn = this; btn.disabled = true; btn.textContent = 'Saving…';
-    post({action:'submit', responses:[{first:m.first, last:m.last, attending:att.value, dietary:dietary, preferred:preferred}]}).then(function(res){
+    post({action:'submit', responses:[{first:m.first, last:m.last, attending:att.value, dietary:dietary, dietaryOther:otherText, preferred:preferred}]}).then(function(res){
       btn.disabled = false; btn.textContent = 'Save response';
       if (!res.ok){ err('rsvpPersonError', res.error || 'Something went wrong — please try again.'); return; }
-      m.response = {attending:att.value, dietary:dietary, preferred:preferred};
+      m.response = {attending:att.value, dietary: dietary === 'Other' ? 'Other: ' + otherText : dietary, preferred:preferred};
       renderParty(); show('party');
     }).catch(function(){
       btn.disabled = false; btn.textContent = 'Save response';
