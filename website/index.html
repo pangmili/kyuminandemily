@@ -327,6 +327,8 @@
     font-size:.66rem; font-weight:500; letter-spacing:.18em; text-transform:uppercase;
     padding:0 .8rem; text-align:center; line-height:1.7;
   }
+  .cell{ display:flex; flex-direction:column; }
+  .tile-title{ text-align:center; font-family:var(--serif); font-style:italic; font-size:.98rem; color:var(--ink-faint); padding-top:.5rem; line-height:1.35; }
   .tile .tile-year{ font-family:var(--serif); font-style:italic; font-size:.95rem; letter-spacing:0; text-transform:none; color:var(--ink-faint); }
 
   /* ---------- Viewer ---------- */
@@ -699,9 +701,9 @@
     { src: "assets/candids/candid-05.jpg", caption: "“First Wedding together”" },
     { src: "assets/candids/candid-06.jpg", caption: "“Piestewa Peak”" },
     { src: "assets/candids/candid-07.jpg", caption: "“Irvine Brunch”" },
-    { src: "assets/candids/candid-08.jpg", caption: "“Madrid Wine”" },
+    { src: "assets/candids/candid-08.jpg", caption: "“Old Madrid Bar”" },
     { src: "assets/candids/candid-09.jpg", caption: "“It's hot in Rome!”" },
-    { src: "assets/candids/candid-10.jpg", caption: "“We missed our flight, stuck in Milan!”" },
+    { src: "assets/candids/candid-10.jpg", caption: "“We missed our flight, stuck in Milan”" },
     { src: "assets/candids/candid-11.jpg", caption: "“Best boyfriend photographer”" },
     { src: "assets/candids/candid-12.jpg", caption: "“Tiny Japan Mirror”" },
     { src: "assets/candids/candid-13.jpg", caption: "“Beijing Sausage”" },
@@ -818,7 +820,13 @@
           tile.appendChild(mono); tile.appendChild(lab); tile.appendChild(yr); tile.appendChild(fr);
         }
         tile.addEventListener("click", function () { openViewer(idx); });
-        grid.appendChild(tile);
+        var cell = document.createElement("div"); cell.className = "cell";
+        cell.appendChild(tile);
+        if (items && items[idx].caption) {
+          var ttl = document.createElement("span"); ttl.className = "tile-title"; ttl.textContent = items[idx].caption;
+          cell.appendChild(ttl);
+        }
+        grid.appendChild(cell);
       })(i);
     }
 
