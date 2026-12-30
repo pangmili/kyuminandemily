@@ -711,7 +711,7 @@
     { src: "assets/candids/candid-15.jpg", caption: "“New York Cold”" },
     { src: "assets/candids/candid-16.jpg", caption: "“Austin Canoe”" },
     { src: "assets/candids/candid-17.jpg", caption: "“Family Photo”" },
-    { src: "assets/candids/candid-18.jpg", caption: "“In pain”" },
+    { src: "assets/candids/candid-18.jpg", caption: "“In Pain”" },
     { src: "assets/candids/candid-19.jpg", caption: "“Early morning”" },
     { src: "assets/candids/candid-20.jpg", caption: "“Thai Cocktails”" },
     { src: "assets/candids/candid-21.jpg", caption: "“Date night!”" },
@@ -822,10 +822,6 @@
         tile.addEventListener("click", function () { openViewer(idx); });
         var cell = document.createElement("div"); cell.className = "cell";
         cell.appendChild(tile);
-        if (items && items[idx].caption) {
-          var ttl = document.createElement("span"); ttl.className = "tile-title"; ttl.textContent = items[idx].caption;
-          cell.appendChild(ttl);
-        }
         grid.appendChild(cell);
       })(i);
     }
