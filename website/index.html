@@ -715,11 +715,11 @@
     { src: "assets/candids/candid-19.jpg", caption: "“Early morning”" },
     { src: "assets/candids/candid-20.jpg", caption: "“Thai Cocktails”" },
     { src: "assets/candids/candid-21.jpg", caption: "“Valentines Day”" },
-    { src: "assets/candids/candid-22.jpg", caption: "“Elevator mirror check!”" },
-    { src: "assets/candids/candid-23.jpg", caption: "“Glasses twins!”" },
+    { src: "assets/candids/candid-22.jpg", caption: "“Elevator”" },
+    { src: "assets/candids/candid-23.jpg", caption: "“Twins”" },
     { src: "assets/candids/candid-24.jpg", caption: "“Busan Kyumin POV”" },
     { src: "assets/candids/candid-25.jpg", caption: "“Busan Emily POV”" },
-    { src: "assets/candids/candid-26.jpg", caption: "“Proposal”" },
+    { src: "assets/candids/candid-26.jpg", caption: "“We Cried”" },
     { src: "assets/candids/candid-27.jpg", caption: "“Twice in Dallas”" },
     { src: "assets/candids/candid-28.jpg", caption: "“Hopi Mission Too”" },
     { src: "assets/candids/candid-29.jpg", caption: "“Hopi Mission”" },
@@ -822,6 +822,10 @@
         tile.addEventListener("click", function () { openViewer(idx); });
         var cell = document.createElement("div"); cell.className = "cell";
         cell.appendChild(tile);
+        if (items && items[idx].caption) {
+          var ttl = document.createElement("span"); ttl.className = "tile-title"; ttl.textContent = items[idx].caption;
+          cell.appendChild(ttl);
+        }
         grid.appendChild(cell);
       })(i);
     }
