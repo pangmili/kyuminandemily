@@ -239,6 +239,8 @@ a.btn:active{transform:scale(.98);box-shadow:var(--shadow-soft)}
 .wall .rule{width:34px;height:1px;background:#000;margin-top:1.4cqw;box-shadow:none}
 /* Gallery */
 .gal{padding:48px 0 44px;text-align:center}
+.gal-crosslink{margin-top:16px;font-size:14px}
+.gal-crosslink a{color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
 .gal .head{padding:0 28px}
 .mainwrap{position:relative;margin:22px 18px 0;background:#111;line-height:0;aspect-ratio:4/5;overflow:hidden;touch-action:pan-y;border-radius:var(--r-lg);box-shadow:var(--shadow-card)}
 .mainwrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;cursor:pointer;transition:opacity .5s ease,transform .7s cubic-bezier(.22,1,.36,1)}
@@ -484,7 +486,7 @@ a.btn.gold{background:var(--gold);border-color:var(--gold);color:#FFF9EE;box-sha
 
   <div style="text-align:center;font-family:'Cormorant Garamond',Georgia,serif;font-size:15px;letter-spacing:.02em;color:#8a7a5c;padding:14px 24px 2px;">Please RSVP by March 10, 2027 with your English name — first and last — so we can find you.</div>
 <!-- 6 GALLERY -->
-  <section class="gal reveal-t">
+  <section class="gal reveal-t" id="gallery">
     <div class="head">
       <div class="label pop" style="--pd:.05s">Our Gallery</div>
       <p class="pop" style="color:var(--ink2);font-weight:300;line-height:1.7;margin-top:12px;--pd:.16s">Tap any photo to view it full screen.</p>
@@ -495,6 +497,7 @@ a.btn.gold{background:var(--gold);border-color:var(--gold);color:#FFF9EE;box-sha
     <div class="capbar"><span class="cap" id="mainCap">The Studio</span><span class="cnt" id="mainCnt">1 / 61</span><span class="expand">Tap to enlarge ⤢</span></div>
     <div class="thumbs" id="thumbs"></div>
     <div class="gnav"><button id="gPrev" aria-label="Previous photo">‹</button><button id="gNext" aria-label="Next photo">›</button></div>
+    <p class="gal-crosslink"><a href="website/#gallery">See our everyday photos on our wedding website →</a></p>
   </section>
 
   <!-- QUIET NOTE — gift line on three deliberate lines, two matched payment rows -->
