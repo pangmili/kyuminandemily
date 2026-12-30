@@ -529,10 +529,6 @@ a.btn.gold{background:var(--gold);border-color:var(--gold);color:#FFF9EE;box-sha
   <div class="lb-thumbs" id="lbThumbs"></div>
 </div>
 
-<script src="photos-1.js"></script>
-<script src="photos-2.js"></script>
-<script src="photos-3.js"></script>
-<script src="photos-4.js"></script>
 <script>
 /* The album, grouped by setting — minus the five photos already used as
    section photos elsewhere in the invitation, so nothing appears twice:
@@ -543,22 +539,42 @@ a.btn.gold{background:var(--gold);border-color:var(--gold);color:#FFF9EE;box-sha
 var GROUPS=[["The Studio",12],["The Staircase",7],["The Floral Window",3],["The Hanok Room",6],["The Pink Dress",4],["The Ballroom",11],["Golden Hour",8],["The Café",7],["The Garden",4],["Seoul at Night",4]];
 var SKIP={1:1,15:1,31:1,52:1,59:1};
 var PHOTOS=[];(function(){var n=0;GROUPS.forEach(function(g){for(var i=0;i<g[1];i++){n++;if(SKIP[n])continue;var id=(n<10?"0":"")+n;PHOTOS.push({s:"assets/g"+id+".jpg",t:"assets/gt"+id+".jpg",c:g[0]});}});})();
-PHOTOS.forEach(function(p){var m=/g(\d+)\.jpg/.exec(p.s);if(m){var id=m[1];if(window.IMG){if(IMG["g"+id])p.s=IMG["g"+id];if(IMG["gt"+id])p.t=IMG["gt"+id];}}});
+var fullsReady=false, loadStarted=false, galMoved=false;
+function photoId(p){var m=/g(\d+)\.jpg/.exec(p.s);return m?m[1]:null;}
+function applyThumbs(){PHOTOS.forEach(function(p){var id=photoId(p);if(id&&window.IMG&&IMG["gt"+id])p.t=IMG["gt"+id];});}
+function applyFulls(){PHOTOS.forEach(function(p){var id=photoId(p);if(id&&window.IMG&&IMG["g"+id])p.s=IMG["g"+id];});}
+function dispSrc(){if(fullsReady)return PHOTOS[idx].s;if(idx===0&&!galMoved)return mainImg.getAttribute("src");return PHOTOS[idx].t;}
+function loadScript(src){return new Promise(function(res,rej){var sc=document.createElement("script");sc.src=src;sc.onload=res;sc.onerror=rej;document.body.appendChild(sc);});}
+function startPhotoLoad(){
+  if(loadStarted)return; loadStarted=true;
+  loadScript("thumbs.js").then(function(){
+    applyThumbs();
+    buildThumbs(thumbs,function(i){show(i)}); buildThumbs(lbThumbs,function(i){show(i,true)});
+    var chain=Promise.resolve();
+    ["fulls-1.js","fulls-2.js","fulls-3.js","fulls-4.js"].forEach(function(f){chain=chain.then(function(){return loadScript(f);});});
+    return chain;
+  }).then(function(){
+    applyFulls(); fullsReady=true; show(idx,true);
+  }).catch(function(){});
+}
 var idx=0, reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var mainImg=document.getElementById("mainImg"), mainCap=document.getElementById("mainCap"), mainCnt=document.getElementById("mainCnt");
 var thumbs=document.getElementById("thumbs"), lbThumbs=document.getElementById("lbThumbs");
 function buildThumbs(container,cb){PHOTOS.forEach(function(p,i){var b=document.createElement("button");b.setAttribute("aria-label","Photo "+(i+1)+": "+p.c);b.innerHTML='<img src="'+p.t+'" alt="" loading="lazy">';b.addEventListener("click",function(){cb(i)});container.appendChild(b);});}
 function mark(container,i){Array.prototype.forEach.call(container.children,function(el,j){el.classList.toggle("on",j===i); if(j===i){/* scroll ONLY the strip itself — never scrollIntoView, which also yanks the page */
  var x=el.offsetLeft-(container.clientWidth-el.offsetWidth)/2; if(x<0)x=0; container.scrollTo({left:x,behavior:reduced?"auto":"smooth"});}});}
-function show(i,skipFade){idx=(i+PHOTOS.length)%PHOTOS.length;
- if(skipFade||reduced){mainImg.src=PHOTOS[idx].s;}
- else{mainImg.classList.add("fading");setTimeout(function(){mainImg.src=PHOTOS[idx].s;mainImg.onload=function(){mainImg.classList.remove("fading")};setTimeout(function(){mainImg.classList.remove("fading")},350);},180);}
+function show(i,skipFade){var before=idx;idx=(i+PHOTOS.length)%PHOTOS.length;if(idx!==before)galMoved=true;
+ if(skipFade||reduced){mainImg.src=dispSrc();}
+ else{mainImg.classList.add("fading");setTimeout(function(){mainImg.src=dispSrc();mainImg.onload=function(){mainImg.classList.remove("fading")};setTimeout(function(){mainImg.classList.remove("fading")},350);},180);}
  mainCap.textContent=PHOTOS[idx].c; mainCnt.textContent=(idx+1)+" / "+PHOTOS.length; mark(thumbs,idx);
- var lbImgEl=document.getElementById("lbImg"); lbImgEl.src=PHOTOS[idx].s; document.getElementById("lbCnt").textContent=(idx+1)+" / "+PHOTOS.length; mark(lbThumbs,idx);
+ var lbImgEl=document.getElementById("lbImg"); lbImgEl.src=dispSrc(); document.getElementById("lbCnt").textContent=(idx+1)+" / "+PHOTOS.length; mark(lbThumbs,idx);
  if(document.getElementById("lb").classList.contains("open")&&!reduced){lbImgEl.classList.remove("swap"); void lbImgEl.offsetWidth; lbImgEl.classList.add("swap");}
  /* Warm the neighbours so swiping through the album never waits on a load */
- [1,-1].forEach(function(o){var q=PHOTOS[(idx+o+PHOTOS.length)%PHOTOS.length];var im=new Image();im.src=q.s;});}
-buildThumbs(thumbs,function(i){show(i)}); buildThumbs(lbThumbs,function(i){show(i,true)});
+ if(fullsReady){[1,-1].forEach(function(o){var q=PHOTOS[(idx+o+PHOTOS.length)%PHOTOS.length];var im=new Image();im.src=q.s;});}}
+/* Thumb strips are built by startPhotoLoad() once thumbs.js arrives. */
+var galSec=document.querySelector("section.gal");
+if(galSec&&"IntersectionObserver" in window){var gio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){startPhotoLoad();gio.disconnect();}});},{rootMargin:"900px 0px"});gio.observe(galSec);}
+setTimeout(startPhotoLoad,6000);
 document.getElementById("gPrev").addEventListener("click",function(){show(idx-1)});
 document.getElementById("gNext").addEventListener("click",function(){show(idx+1)});
 var lb=document.getElementById("lb");
