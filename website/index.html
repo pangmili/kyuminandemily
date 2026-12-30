@@ -327,8 +327,6 @@
     font-size:.66rem; font-weight:500; letter-spacing:.18em; text-transform:uppercase;
     padding:0 .8rem; text-align:center; line-height:1.7;
   }
-  .cell{ display:flex; flex-direction:column; }
-  .tile-title{ text-align:center; font-family:var(--serif); font-style:italic; font-size:.98rem; color:var(--ink-faint); padding-top:.5rem; line-height:1.35; }
   .tile .tile-year{ font-family:var(--serif); font-style:italic; font-size:.95rem; letter-spacing:0; text-transform:none; color:var(--ink-faint); }
 
   /* ---------- Viewer ---------- */
@@ -364,6 +362,14 @@
     font-size:1.15rem; cursor:pointer; font-family:var(--sans);
   }
   .v-btn:hover{ background:rgba(255,255,255,.18); }
+  #vClose{
+    position:relative; z-index:6;
+    width:3.4rem; height:3.4rem; font-size:1.4rem; flex:none;
+    pointer-events:auto;
+  }
+  #vClose::after{ content:""; position:absolute; inset:-12px; }
+  .viewer.controls-hidden #vClose{ opacity:1; pointer-events:auto; }
+  .v-top{ position:relative; z-index:6; }
   .v-arrow{
     position:absolute; top:50%; transform:translateY(-50%); z-index:2;
   }
@@ -681,49 +687,49 @@
      PHOTOS — drop-in list for the couple's candid photos.
      When the real photos arrive, save them under assets/ and add
      one entry per photo, e.g.:
-       { src: "assets/candid-01.jpg", caption: "First trip together", year: "2024" }
+       { src: "assets/candid-01.jpg", caption: "“First trip together”", year: "2024" }
      The grid and the full-screen viewer build themselves from
      this list. While it's empty, elegant placeholder tiles stand in.
      ================================================================ */
   var PHOTOS = [
-    { src: "assets/candids/candid-01.jpg", caption: "First hike together" },
-    { src: "assets/candids/candid-02.jpg", caption: "Irvine Beach" },
-    { src: "assets/candids/candid-03.jpg", caption: "Zion Sandwich" },
-    { src: "assets/candids/candid-04.jpg", caption: "i love you so much" },
-    { src: "assets/candids/candid-05.jpg", caption: "First Wedding together" },
-    { src: "assets/candids/candid-06.jpg", caption: "Piestewa Peak" },
-    { src: "assets/candids/candid-07.jpg", caption: "Irvine Brunch" },
-    { src: "assets/candids/candid-08.jpg", caption: "Madrid Wine" },
-    { src: "assets/candids/candid-09.jpg", caption: "It's hot in Rome!" },
-    { src: "assets/candids/candid-10.jpg", caption: "We missed our flight, stuck in Milan!" },
-    { src: "assets/candids/candid-11.jpg", caption: "Best boyfriend photographer" },
-    { src: "assets/candids/candid-12.jpg", caption: "Tiny Japan Mirror" },
-    { src: "assets/candids/candid-13.jpg", caption: "Beijing Sausage" },
-    { src: "assets/candids/candid-14.jpg", caption: "Last train home!" },
-    { src: "assets/candids/candid-15.jpg", caption: "Freezing city night!" },
-    { src: "assets/candids/candid-16.jpg", caption: "Austin Canoe" },
-    { src: "assets/candids/candid-17.jpg", caption: "Family Photo" },
-    { src: "assets/candids/candid-18.jpg", caption: "In pain" },
-    { src: "assets/candids/candid-19.jpg", caption: "Early morning" },
-    { src: "assets/candids/candid-20.jpg", caption: "Thai Cocktails" },
-    { src: "assets/candids/candid-21.jpg", caption: "Date night!" },
-    { src: "assets/candids/candid-22.jpg", caption: "Elevator mirror check!" },
-    { src: "assets/candids/candid-23.jpg", caption: "Glasses twins!" },
-    { src: "assets/candids/candid-24.jpg", caption: "Busan Kyumin POV" },
-    { src: "assets/candids/candid-25.jpg", caption: "Busan Emily POV" },
-    { src: "assets/candids/candid-26.jpg", caption: "Proposal" },
-    { src: "assets/candids/candid-27.jpg", caption: "Twice in Dallas" },
-    { src: "assets/candids/candid-28.jpg", caption: "Hopi Mission" },
-    { src: "assets/candids/candid-29.jpg", caption: "Hopi Mission" },
-    { src: "assets/candids/candid-30.jpg", caption: "Quebec Rainbow" },
-    { src: "assets/candids/candid-31.jpg", caption: "Canadian Restaurant" },
-    { src: "assets/candids/candid-32.jpg", caption: "Papers Please!" },
-    { src: "assets/candids/candid-33.jpg", caption: "We're coming home" },
-    { src: "assets/candids/candid-34.jpg", caption: "Nano!" },
-    { src: "assets/candids/candid-35.jpg", caption: "Gopchang Good" },
-    { src: "assets/candids/candid-36.jpg", caption: "Gyeongju Teahouse" },
-    { src: "assets/candids/candid-37.jpg", caption: "Seoul Cold" },
-    { src: "assets/candids/candid-38.jpg", caption: "San Francisco less cold" }
+    { src: "assets/candids/candid-01.jpg", caption: "“First hike together”" },
+    { src: "assets/candids/candid-02.jpg", caption: "“Irvine Beach”" },
+    { src: "assets/candids/candid-03.jpg", caption: "“Zion Sandwich”" },
+    { src: "assets/candids/candid-04.jpg", caption: "“i love you so much”" },
+    { src: "assets/candids/candid-05.jpg", caption: "“First Wedding together”" },
+    { src: "assets/candids/candid-06.jpg", caption: "“Piestewa Peak”" },
+    { src: "assets/candids/candid-07.jpg", caption: "“Irvine Brunch”" },
+    { src: "assets/candids/candid-08.jpg", caption: "“Madrid Wine”" },
+    { src: "assets/candids/candid-09.jpg", caption: "“It's hot in Rome!”" },
+    { src: "assets/candids/candid-10.jpg", caption: "“We missed our flight, stuck in Milan!”" },
+    { src: "assets/candids/candid-11.jpg", caption: "“Best boyfriend photographer”" },
+    { src: "assets/candids/candid-12.jpg", caption: "“Tiny Japan Mirror”" },
+    { src: "assets/candids/candid-13.jpg", caption: "“Beijing Sausage”" },
+    { src: "assets/candids/candid-14.jpg", caption: "“Last train home!”" },
+    { src: "assets/candids/candid-15.jpg", caption: "“Freezing city night!”" },
+    { src: "assets/candids/candid-16.jpg", caption: "“Austin Canoe”" },
+    { src: "assets/candids/candid-17.jpg", caption: "“Family Photo”" },
+    { src: "assets/candids/candid-18.jpg", caption: "“In pain”" },
+    { src: "assets/candids/candid-19.jpg", caption: "“Early morning”" },
+    { src: "assets/candids/candid-20.jpg", caption: "“Thai Cocktails”" },
+    { src: "assets/candids/candid-21.jpg", caption: "“Date night!”" },
+    { src: "assets/candids/candid-22.jpg", caption: "“Elevator mirror check!”" },
+    { src: "assets/candids/candid-23.jpg", caption: "“Glasses twins!”" },
+    { src: "assets/candids/candid-24.jpg", caption: "“Busan Kyumin POV”" },
+    { src: "assets/candids/candid-25.jpg", caption: "“Busan Emily POV”" },
+    { src: "assets/candids/candid-26.jpg", caption: "“Proposal”" },
+    { src: "assets/candids/candid-27.jpg", caption: "“Twice in Dallas”" },
+    { src: "assets/candids/candid-28.jpg", caption: "“Hopi Mission Too”" },
+    { src: "assets/candids/candid-29.jpg", caption: "“Hopi Mission”" },
+    { src: "assets/candids/candid-30.jpg", caption: "“Quebec Rainbow”" },
+    { src: "assets/candids/candid-31.jpg", caption: "“Canadian Restaurant”" },
+    { src: "assets/candids/candid-32.jpg", caption: "“Papers Please!”" },
+    { src: "assets/candids/candid-33.jpg", caption: "“We're coming home”" },
+    { src: "assets/candids/candid-34.jpg", caption: "“Nano!”" },
+    { src: "assets/candids/candid-35.jpg", caption: "“Gopchang Good”" },
+    { src: "assets/candids/candid-36.jpg", caption: "“Gyeongju Teahouse”" },
+    { src: "assets/candids/candid-37.jpg", caption: "“Seoul Cold”" },
+    { src: "assets/candids/candid-38.jpg", caption: "“San Francisco less cold”" }
   ];
   var PLACEHOLDER_COUNT = 9;
   var PLACEHOLDER_YEARS = ["2024", "2024", "2025", "2025", "2025", "2026", "2026", "2026", "2027"];
@@ -812,13 +818,7 @@
           tile.appendChild(mono); tile.appendChild(lab); tile.appendChild(yr); tile.appendChild(fr);
         }
         tile.addEventListener("click", function () { openViewer(idx); });
-        var cell = document.createElement("div"); cell.className = "cell";
-        cell.appendChild(tile);
-        if (items && items[idx].caption) {
-          var ttl = document.createElement("span"); ttl.className = "tile-title"; ttl.textContent = items[idx].caption;
-          cell.appendChild(ttl);
-        }
-        grid.appendChild(cell);
+        grid.appendChild(tile);
       })(i);
     }
 
