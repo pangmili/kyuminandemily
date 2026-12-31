@@ -118,9 +118,9 @@ button,input,select{font-variant-numeric:inherit}
    own scale, and the calligraphy written on it fades/rises in line by
    line on top (below). The section itself stays fully opaque. */
 .pt.reveal.will,.pt.reveal-x.will{opacity:1;transform:none;filter:none}
-/* On-photo text rises in once, line by line, and then stays. */
-.ink{transition:opacity .9s ease var(--d,0s),translate .9s var(--ease) var(--d,0s)}
-.wait .ink{opacity:0;translate:0 12px}
+/* On-photo text is visible at rest. The script fades and lifts it with the scroll. */
+.ink,.date-side,.leader{will-change:transform,opacity}
+.cafe-btn:focus-visible{opacity:1!important;filter:none!important}
 .pt .overlay{position:absolute;line-height:1.35}
 /* Greeting on white */
 .greet .overlay{top:0;left:0;right:0;padding:26px 34px 0;text-align:center}
@@ -158,14 +158,18 @@ button,input,select{font-variant-numeric:inherit}
 .reveal.in .count div:nth-child(3){transition-delay:.16s}
 .reveal.in .count div:nth-child(4){transition-delay:.24s}
 .count span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-text);display:block;margin-top:6px}
-/* Date photo: text sits bottom left, below both faces and clear of Emily's hands. The shade starts under her chin. */
-.daisy::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(52,30,26,.8),rgba(52,30,26,.6) 28%,rgba(52,30,26,.34) 41%,rgba(52,30,26,0) 57%)}
-.date-side{position:absolute;z-index:1;left:5.2%;bottom:6%;font-family:"Oswald","Archivo Narrow","Jost",sans-serif;font-weight:500;line-height:1;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;color:#FAF7F0}
-.date-side span{display:block}
-.date-side .daterow{font-size:32px;font-size:9cqw;letter-spacing:.02em}
-.date-side .venue{font-size:18px;font-size:5cqw;margin-top:1.7cqw}
-.date-side .addrline{font-size:12.5px;font-size:max(11.5px,3.55cqw);margin-top:1.8cqw}
-.date-side svg{height:1.02em;width:auto;vertical-align:-.1em;margin-right:.38em}
+/* Date photo: Emily's design. Keep the gold line, the dot and the text where they are. */
+.date-side{position:absolute;text-align:right;font-family:"Oswald",sans-serif;font-weight:500;line-height:1.5;text-transform:uppercase;letter-spacing:.18em;text-shadow:0 1px 3px rgba(60,50,40,.4),0 0 14px rgba(60,50,40,.28)}
+.date-side span{display:block;white-space:nowrap}
+.date-side.group{right:2.5%;width:auto;top:43.5%;color:#FAF7F0}
+.date-side .daterow{font-size:21px;font-size:3.2cqw}
+.date-side .venue{font-size:20px;font-size:3.2cqw;margin-top:.8cqw}
+.date-side .addrline{font-size:15px;font-size:2.5cqw;margin-top:.8cqw}
+.date-side .addrline svg{height:1.02em;width:auto;vertical-align:-.1em;margin-right:.38em}
+.leader{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.leader .ring{transform-box:fill-box;transform-origin:center;animation:dotpulse 1.6s ease-out infinite}
+@keyframes dotpulse{0%{transform:scale(.45);opacity:.95}70%{transform:scale(2.5);opacity:0}100%{transform:scale(2.5);opacity:0}}
+.date-side .rule{display:none}
 /* Website pointer line under the buttons — travel, parking and
    hotel details live on the wedding website, not the invitation */
 .sec .gtk-line{font-family:"Cormorant Garamond",Georgia,serif;font-size:16.5px;font-weight:400;line-height:1.55;color:var(--ink2);margin:10px 0;max-width:none}
@@ -396,7 +400,8 @@ a.btn.gold{background:var(--gold-btn);border-color:var(--gold-btn);color:#FFF9EE
        below starts straight with the buttons -->
   <section class="pt daisy reveal">
     <img src="assets/date.jpg" width="1280" height="853" loading="lazy" decoding="async" alt="Kyumin in a cream suit with a pink tie and Emily in a pink dress sitting side by side against a cream wall, each holding a white daisy in their mouth">
-    <div class="date-side ink" aria-hidden="true"><span class="daterow">04.23.2027</span><span class="venue">Chateau Bellevue</span><span class="addrline"><svg viewBox="0 0 30 30" aria-hidden="true"><g fill="none" stroke="#FAF7F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4,14.5 15,4.5 26,14.5"/><rect x="8" y="13.5" width="14" height="12.5"/><rect x="13" y="19.5" width="4" height="6.5"/></g></svg>708 Nueces St, Austin, TX</span></div>
+    <svg class="leader" viewBox="0 0 2048 1365" preserveAspectRatio="none" aria-hidden="true"><polyline points="819,768 980,1017 1990,1017" fill="none" stroke="#C6A86A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle class="ring" cx="819" cy="768" r="10" fill="none" stroke="#C6A86A" stroke-width="4"/><circle cx="819" cy="768" r="8" fill="#C6A86A"/></svg>
+    <div class="date-side group" aria-hidden="true"><span class="daterow">04.23.2027</span><span class="venue">Chateau Bellevue</span><span class="addrline"><svg viewBox="0 0 30 30" aria-hidden="true"><g fill="none" stroke="#FAF7F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4,14.5 15,4.5 26,14.5"/><rect x="8" y="13.5" width="14" height="12.5"/><rect x="13" y="19.5" width="4" height="6.5"/></g></svg>708 Nueces St, Austin, TX</span><div class="rule"></div></div>
     <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Friday, April 23, 2027 at Chateau Bellevue, 708 Nueces St, Austin, TX</span>
   </section>
 
@@ -422,9 +427,9 @@ a.btn.gold{background:var(--gold-btn);border-color:var(--gold-btn);color:#FFF9EE
     <div class="overlay">
       <div class="label ink">The Day</div>
       <div class="rule ink"></div>
-      <div class="line ink" style="--d:.12s"><span>Ceremony</span> <span class="t">5:00 <span class="pm">PM</span></span></div>
-      <div class="line ink" style="--d:.24s"><span>Cocktail hour</span> <span class="t">5:45 &ndash; 6:45 <span class="pm">PM</span></span></div>
-      <div class="line ink" style="--d:.36s"><span>Reception</span> <span class="t">6:45 &ndash; 10:00 <span class="pm">PM</span></span><small>Dinner &amp; dancing</small></div>
+      <div class="line ink"><span>Ceremony</span> <span class="t">5:00 <span class="pm">PM</span></span></div>
+      <div class="line ink"><span>Cocktail hour</span> <span class="t">5:45 &ndash; 6:45 <span class="pm">PM</span></span></div>
+      <div class="line ink"><span>Reception</span> <span class="t">6:45 &ndash; 10:00 <span class="pm">PM</span></span><small>Dinner &amp; dancing</small></div>
     </div>
   </section>
 
@@ -434,7 +439,7 @@ a.btn.gold{background:var(--gold-btn);border-color:var(--gold-btn);color:#FFF9EE
     <img src="assets/cafe.jpg" width="2048" height="1365" loading="lazy" decoding="async" alt="Black-and-white photo of Kyumin and Emily seated at a small round café table, each holding up a teacup, a teapot on the table between them and framed pictures on the wall behind">
     <div class="cafe-side left ink" aria-hidden="true"><span>PLEASE</span><span>RSVP</span></div>
     <div class="cafe-side right ink" aria-hidden="true"><span>MARCH 10,</span><span>2027</span></div>
-    <a class="cafe-btn ink" style="--d:.15s" href="#rsvp" data-rsvp-open aria-label="RSVP by March 10, 2027">RSVP</a>
+    <a class="cafe-btn ink" href="#rsvp" data-rsvp-open aria-label="RSVP by March 10, 2027">RSVP</a>
   </section>
 
   <div style="text-align:center;font-family:'Cormorant Garamond',Georgia,serif;font-size:15px;letter-spacing:.02em;text-wrap:balance;color:var(--gold-text);padding:14px 24px 2px;">Please RSVP by March 10, 2027 with your English name — first and last — so we can find you.</div>
@@ -503,11 +508,11 @@ function tick(){var diff=Math.max(0,target-Date.now());var d=Math.floor(diff/864
  setCd("cd-d",d);setCd("cd-h",String(h).padStart(2,"0"));setCd("cd-m",String(m).padStart(2,"0"));setCd("cd-s",String(s).padStart(2,"0"));}
 tick(); setInterval(tick,1000);
 /* Reveal on scroll — content is visible by default; JS only pre-hides
-   below-fold sections, then reveals them as they approach. A resize/scroll
+   below-fold sections, then reveals them as they come on screen. A resize/scroll
    re-check guarantees nothing stays hidden in expanded-viewport captures. */
 var revealEls=Array.prototype.slice.call(document.querySelectorAll(".reveal,.reveal-t,.reveal-x"));
-function inReach(el){var r=el.getBoundingClientRect();return r.top<window.innerHeight*1.35&&r.bottom>0;}
-var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");e.target.classList.remove("will");io.unobserve(e.target)}})},{threshold:.05,rootMargin:"0px 0px 320px 0px"}):null;
+function inReach(el){var r=el.getBoundingClientRect();return r.top<window.innerHeight*.9&&r.bottom>0;}
+var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");e.target.classList.remove("will");io.unobserve(e.target)}})},{rootMargin:"0px 0px -10% 0px"}):null;
 /* Pre-hide ONLY when an IntersectionObserver exists to reveal again —
    without one (or with reduced motion) every section simply renders
    fully visible; animation enhances, it never gates visibility. */
@@ -543,10 +548,39 @@ if(!reduced){
  window.addEventListener("resize",pxUpdate);
  pxUpdate();
 }
-/* Starts once a third of the photo is on screen, so it is never missed. */
+/* On-photo text follows the scroll in both directions. It eases toward the scroll position, so a fast flick still shows it moving. */
+if(!reduced){
+ var inks=[],inkBusy=false,inkTime=0;
+ function clamp01(x){return Math.max(0,Math.min(1,x));}
+ function smooth(x){return x*x*(3-2*x);}
+ /* section, moving parts, px of rise, px of blur, scroll ramp, delay of each part. Both are shares of the screen height. */
+ [[".daisy",".date-side,.leader",1.5,2,[.94,.42],[0,0]],[".wall",".ink",20,3,[.97,.36],[0,.01,.035,.06,.085]],[".cafe",".ink",12,2,[.97,.36],[0,.05,.12]]].forEach(function(g){
+  var sec=document.querySelector(g[0]),q=sec.getBoundingClientRect(),els=Array.prototype.slice.call(sec.querySelectorAll(g[1]));
+  var at=els.map(function(el){var r=(g[0]===".daisy"?sec.querySelector(".date-side"):el).getBoundingClientRect();return (r.top+r.height/2-q.top)/q.height;});
+  var mid=(Math.min.apply(0,at)+Math.max.apply(0,at))/2;
+  els.forEach(function(el,i){inks.push({sec:sec,el:el,at:at[i],mid:mid,rise:g[2],blur:g[3],from:g[4][0]-g[5][i],over:g[4][1],ease:170+g[5][i]*2200,a:-1,z:-1});});
+ });
+ function inkFrame(now){
+  var dt=Math.min(64,Math.max(1,now-inkTime)),vh=window.innerHeight,sec=null,r=null,busy=false; inkTime=now;
+  inks.forEach(function(k){
+   if(k.sec!==sec){sec=k.sec;r=sec.getBoundingClientRect();}
+   /* Complete once the photo is centered, or once its text is if the photo is taller than the screen. */
+   var c=(r.top+k.at*r.height)/vh,done=.5+(k.at-(r.height<vh?.5:k.mid))*r.height/vh,a=clamp01((Math.max(k.from,done+k.over)-c)/k.over),z=clamp01((c+.04)/.2),step=1-Math.exp(-dt/k.ease);
+   if(k.a<0){k.a=a;k.z=z;}else{k.a+=(a-k.a)*step;k.z+=(z-k.z)*step;}
+   if(Math.abs(a-k.a)+Math.abs(z-k.z)<.003){k.a=a;k.z=z;}else busy=true;
+   var o=smooth(Math.min(k.a,k.z)),y=(1-smooth(k.a))*k.rise-(1-smooth(k.z))*k.rise*.55,b=(1-o)*k.blur;
+   var key=o.toFixed(3)+y.toFixed(1); if(key===k.key)return; k.key=key;
+   k.el.style.opacity=o.toFixed(3); k.el.style.translate="0 "+y.toFixed(1)+"px"; k.el.style.filter=b>.05?"blur("+b.toFixed(2)+"px)":"";
+  });
+  inkBusy=busy; if(busy)requestAnimationFrame(inkFrame);
+ }
+ function inkWake(){if(!inkBusy){inkBusy=true;inkTime=performance.now();requestAnimationFrame(inkFrame);}}
+ window.addEventListener("scroll",inkWake,{passive:true}); window.addEventListener("resize",inkWake); inkWake();
+}
+/* The ring around the 23rd draws once, when the calendar is on screen. */
 if(!reduced&&"IntersectionObserver" in window){
- var inkIo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove("wait");inkIo.unobserve(e.target);}});},{threshold:.33});
- Array.prototype.forEach.call(document.querySelectorAll(".daisy,.wall,.cafe,.cal"),function(el){if(el.getBoundingClientRect().top>window.innerHeight*.6){el.classList.add("wait");inkIo.observe(el);}});
+ var cal=document.querySelector(".cal"),calIo=new IntersectionObserver(function(es){if(es[0].isIntersecting){cal.classList.remove("wait");calIo.disconnect();}},{threshold:.6});
+ cal.classList.add("wait"); calIo.observe(cal);
 }
 </script>
 <!-- RSVP MODAL: styles -->
