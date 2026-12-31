@@ -242,14 +242,12 @@ footer .names span{color:var(--gold)}
   .links a:hover::after{transform:scaleX(1)}
   .btn:hover{background:#6F582A;border-color:#6F582A}
   .finale .btn:hover{background:#fff;border-color:#fff}
-  .venue.rv.in:hover{transform:translateY(-3px)}
+  .venue:hover{transform:translateY(-3px)}
   .tile:hover img{transform:scale(1.035)}
   .pay button:hover:not(.done){background:var(--sand)}
 }
 
-/* Hidden only once the script that reveals them is running. */
-.anim .rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-.anim .rv.in{opacity:1;transform:none}
+@media print{[data-follow]{opacity:1!important;translate:none!important;filter:none!important}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -291,18 +289,18 @@ footer .names span{color:var(--gold)}
 
   <!-- ============ WELCOME ============ -->
   <section class="wrap welcome">
-    <p class="lead rv">Together with our families, we invite you to celebrate with us.</p>
-    <p class="note rv">Welcome to our wedding website — we've gathered everything you'll need right here: travel and parking details, the day's schedule, and answers to the questions we hear most. Our favorite everyday photos from the past few years are in the gallery below.</p>
+    <p class="lead">Together with our families, we invite you to celebrate with us.</p>
+    <p class="note">Welcome to our wedding website — we've gathered everything you'll need right here: travel and parking details, the day's schedule, and answers to the questions we hear most. Our favorite everyday photos from the past few years are in the gallery below.</p>
   </section>
 
   <!-- ============ SCHEDULE ============ -->
   <section class="sec split" id="schedule">
-    <div class="head rv">
+    <div class="head">
       <h2>The Day</h2>
       <p>Friday, April 23, 2027</p>
     </div>
     <div>
-    <ol class="day-list rv">
+    <ol class="day-list">
       <li><div class="slot"><span>5:00 – 5:45 PM</span><span>Ceremony</span></div></li>
       <li><div class="slot"><span>5:45 – 6:45 PM</span><span>Cocktail Hour</span></div></li>
       <li>
@@ -313,18 +311,18 @@ footer .names span{color:var(--gold)}
         </ul>
       </li>
     </ol>
-    <a class="venue rv" href="https://www.google.com/maps/search/?api=1&amp;query=Chateau+Bellevue+708+Nueces+St+Austin+TX" target="_blank" rel="noopener"><span><strong>Chateau Bellevue</strong> 708 Nueces St, <span class="nw">Austin, TX</span></span><span class="go">Get Directions</span></a>
+    <a class="venue" href="https://www.google.com/maps/search/?api=1&amp;query=Chateau+Bellevue+708+Nueces+St+Austin+TX" target="_blank" rel="noopener"><span><strong>Chateau Bellevue</strong> 708 Nueces St, <span class="nw">Austin, TX</span></span><span class="go">Get Directions</span></a>
     </div>
   </section>
 
   <!-- ============ TRAVEL ============ -->
   <section class="sec split" id="travel">
-    <div class="head rv">
+    <div class="head">
       <h2>Travel &amp; Parking</h2>
       <p>We've gathered the details to help you get here</p>
     </div>
     <div class="cards">
-      <div class="card rv">
+      <div class="card">
         <h3>Flying In</h3>
         <p>If you're flying in, we're so glad you're coming! <strong>Austin-Bergstrom International (AUS)</strong> is about <strong>8 miles</strong> from downtown — a <strong>15–20 minute</strong> drive.</p>
         <ul class="rows">
@@ -333,13 +331,13 @@ footer .names span{color:var(--gold)}
           <li><div><b>CapMetro Route 20 bus</b><span class="end">$1.25</span><span class="why">It runs downtown every 15–30 minutes and takes about 35 minutes.</span></div></li>
         </ul>
       </div>
-      <div class="card rv">
+      <div class="card">
         <h3>Parking at the Venue</h3>
         <p>We've arranged <strong>free</strong> parking for you — Chateau Bellevue has on-site lots for our guests.</p>
         <p class="tip"><strong>A tip from us for finding the lot:</strong> the lot <strong>entrance is on Nueces St, <span class="nw">between 7th &amp; 8th</span></strong> — right at our 708 Nueces St address. Look for the Chateau Bellevue awning, and take the elevator to the first floor.</p>
         <p>You'll also find metered street parking and public garages nearby downtown if you prefer.</p>
       </div>
-      <div class="card rv">
+      <div class="card">
         <h3>Where to Stay</h3>
         <p>We're still finalizing our room block — the booking details and group code will land here as soon as they're ready. In the meantime, these are our favorite hotels near the venue, all an easy walk away:</p>
         <ul class="rows">
@@ -349,7 +347,7 @@ footer .names span{color:var(--gold)}
           <li><a href="https://www.hilton.com/en/hotels/ausdthx-hampton-suites-austin-downtown/" target="_blank" rel="noopener"><b>Hampton Inn &amp; Suites Austin Downtown</b><span class="end">20 min walk</span><span class="why">The wallet-friendly pick, with a free hot breakfast every morning.</span></a></li>
         </ul>
       </div>
-      <div class="card rv">
+      <div class="card">
         <h3>Getting Around Austin</h3>
         <p>We love that downtown Austin is compact and walkable, and rideshares are plentiful for your trip back to your hotel.</p>
         <p>For something only Austin offers right now, we recommend trying <strong>Tesla Robotaxi</strong> — you can hail one through the Tesla app, and your ride may be a Model Y, or the two-seat Cybercab.</p>
@@ -360,11 +358,11 @@ footer .names span{color:var(--gold)}
 
   <!-- ============ FAQ ============ -->
   <section class="sec split" id="faq">
-    <div class="head rv">
+    <div class="head">
       <h2>Questions</h2>
       <p>Answers to the questions we hear most</p>
     </div>
-    <div class="faq rv">
+    <div class="faq">
       <details>
         <summary>How do I RSVP?</summary>
         <div class="a">
@@ -393,7 +391,7 @@ footer .names span{color:var(--gold)}
 
   <!-- ============ GALLERY ============ -->
   <section class="sec" id="gallery">
-    <div class="head rv">
+    <div class="head">
       <h2>Gallery</h2>
       <p>Three years of us, in everyday photos</p>
       <p class="gallery-intro">These aren't our photoshoot photos — they're the real ones. <em>Our favorite everyday moments from the past few years</em>, in the order they happened. Tap any tile to view them full-screen.</p>
@@ -404,9 +402,9 @@ footer .names span{color:var(--gold)}
 
   <!-- ============ GIFTS ============ -->
   <section class="sec gifts" id="gifts">
-    <div class="head rv"><h2>Gifts</h2></div>
-    <p class="gift-line rv"><span>No gift could mean more than</span> <span>celebrating with you —</span> <span>but every kindness is appreciated.</span></p>
-    <div class="pay rv">
+    <div class="head"><h2>Gifts</h2></div>
+    <p class="gift-line"><span>No gift could mean more than</span> <span>celebrating with you —</span> <span>but every kindness is appreciated.</span></p>
+    <div class="pay">
       <div><small>Venmo</small><a href="https://venmo.com/u/kmhan1221" target="_blank" rel="noopener">@kmhan1221</a></div>
       <div><small>Venmo</small><a href="https://venmo.com/u/Emily-Cong" target="_blank" rel="noopener">@Emily-Cong</a></div>
       <div><small>Zelle</small><span id="zelleValue">Kmhan1221@gmail.com</span><button type="button" id="copyZelle" aria-label="Copy the Zelle email address">Copy</button></div>
@@ -415,7 +413,7 @@ footer .names span{color:var(--gold)}
 
   <!-- ============ RSVP ============ -->
   <section class="finale" id="rsvp">
-    <div class="rv">
+    <div>
       <h2><span>We can't wait to</span> <span>celebrate with you!</span></h2>
       <p>Please respond by March 10, 2027</p>
       <a class="btn" href="https://pangmili.github.io/kyuminandemily/try/#rsvp" target="_blank" rel="noopener">RSVP</a>
@@ -432,26 +430,20 @@ footer .names span{color:var(--gold)}
 </footer>
 
 <script>
-  /* ---------- Reveals and the current section in the menu ---------- */
+  /* ---------- The current section in the menu ---------- */
   (function () {
     if (!("IntersectionObserver" in window)) return;
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      document.documentElement.classList.add("anim");
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-        });
-      }, { rootMargin: "0px 0px -6% 0px" });
-      document.querySelectorAll(".rv").forEach(function (el) { io.observe(el); });
-    }
+    var ids = ["schedule", "travel", "faq", "gallery"], on = {};
     var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        var link = document.querySelector('.links a[href="#' + e.target.id + '"]');
-        if (e.isIntersecting) link.setAttribute("aria-current", "true");
+      entries.forEach(function (e) { on[e.target.id] = e.isIntersecting; });
+      var current = ids.filter(function (id) { return on[id]; }).pop(); /* two sections can touch the line at once */
+      ids.forEach(function (id) {
+        var link = document.querySelector('.links a[href="#' + id + '"]');
+        if (id === current) link.setAttribute("aria-current", "true");
         else link.removeAttribute("aria-current");
       });
     }, { rootMargin: "-45% 0px -54% 0px" });
-    ["schedule", "travel", "faq", "gallery"].forEach(function (id) { spy.observe(document.getElementById(id)); });
+    ids.forEach(function (id) { spy.observe(document.getElementById(id)); });
   })();
 
   /* ---------- Countdown to 5:00 PM in Austin (CDT) ---------- */
@@ -568,11 +560,23 @@ footer .names span{color:var(--gold)}
     viewer = PhotoGallery.Viewer(PHOTOS, {
       origin: function (i) {
         var r = tiles[i].getBoundingClientRect();
-        if (r.bottom < 0 || r.top > window.innerHeight) tiles[i].scrollIntoView({ block: "center", behavior: "instant" });
+        if (r.bottom < 0 || r.top > window.innerHeight) {
+          tiles[i].scrollIntoView({ block: "center", behavior: "instant" });
+          if (window.Follow) Follow.settle();
+        }
         return tiles[i];
       }
     });
   })();
+</script>
+<script src="../assets/follow.js"></script>
+<script>
+  if (window.Follow) Follow([
+    [".welcome>*,.head,.day-list>li,.more,.gift-line,.pay", { rise: .05 }],
+    [".venue,.card,.finale>div", { rise: .075 }],
+    [".faq details", { rise: .05, floor: .35 }],
+    [".cell", { rise: .055, ramp: .24, lag: .08 }]
+  ]);
 </script>
 </body>
 </html>

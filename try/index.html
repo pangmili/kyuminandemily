@@ -29,27 +29,10 @@ button,input,select{font-variant-numeric:inherit}
 .serif{font-family:"Cormorant Garamond",Georgia,serif}
 .label{font-family:"Jost",sans-serif;letter-spacing:.32em;text-transform:uppercase;font-size:11px;font-weight:500;color:var(--gold-text)}
 .divider{display:flex;align-items:center;gap:12px;justify-content:center;margin:18px auto}
-.divider:before,.divider:after{content:"";height:1px;width:52px;background:var(--gold2);transition:transform 1.1s cubic-bezier(.22,1,.36,1) .3s}
-.divider span{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);display:block;transition:transform .7s cubic-bezier(.22,1,.36,1) .55s}
-.reveal.will .divider:before,.reveal.will .divider:after{transform:scaleX(0)}
-.reveal.will .divider span{transform:rotate(45deg) scale(0)}
-.reveal{transition:opacity 1s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1),filter 1s cubic-bezier(.22,1,.36,1)}
-.reveal.will{opacity:0;transform:translateY(28px);filter:blur(7px)}
-.reveal.in{opacity:1;transform:none;filter:blur(0)}
-/* Transform-only reveal for sections that hold links/buttons: they rise
-   into place but never sit at opacity 0, so every control stays visible
-   and operable at all times */
-.reveal-t{transition:transform 1s cubic-bezier(.22,1,.36,1)}
-.reveal-t.will{transform:translateY(24px)}
-.reveal-t.in{transform:none}
-/* Staggered children: .pop fades+rises (text only), .popt rises only
-   (wraps interactive rows) */
-.pop{transition:opacity .9s ease,transform .9s cubic-bezier(.22,1,.36,1)}
-.will .pop{opacity:0;transform:translateY(12px)}
-.in .pop{transition-delay:var(--pd,0s)}
-.popt{transition:transform .9s cubic-bezier(.22,1,.36,1)}
-.will .popt{transform:translateY(12px)}
-.in .popt{transition-delay:var(--pd,0s)}
+/* --p runs from 0 to 1 as assets/follow.js brings each part in, and back when you scroll up. */
+.divider:before,.divider:after{content:"";height:1px;width:52px;background:var(--gold2);transform:scaleX(var(--p,1))}
+.divider span{width:7px;height:7px;background:var(--gold);transform:rotate(45deg) scale(var(--p,1));display:block}
+@media print{[data-follow],.ink,.date-side,.leader{--p:1!important;opacity:1!important;translate:none!important;filter:none!important}}
 /* HERO — text is sized in cqw (1cqw = 1% of the photo's displayed width),
    so the calligraphy block scales in lockstep with the photo at every
    viewport width. BOTH-PHONES HARDENING (verified from the real Great
@@ -110,14 +93,8 @@ button,input,select{font-variant-numeric:inherit}
    so it composes with the parallax `transform` instead of fighting it.
    The date photo gets neither: its calligraphy is registered to the
    wall pockets beside the couple, so the photo stays perfectly still. */
-.wall>img{scale:1.05;transition:scale 1.5s cubic-bezier(.22,1,.36,1)}
-.wall.will>img{scale:1.13}
-.closing>img{scale:1;transition:scale 1.5s cubic-bezier(.22,1,.36,1)}
-.closing.will>img{scale:1.08}
-/* Photo cards never hide as a whole block: the photo settles in via its
-   own scale, and the calligraphy written on it fades/rises in line by
-   line on top (below). The section itself stays fully opaque. */
-.pt.reveal.will,.pt.reveal-x.will{opacity:1;transform:none;filter:none}
+.wall>img{scale:calc(1.13 - .08*var(--p,1))}
+.closing>img{scale:calc(1.08 - .08*var(--p,1));will-change:scale}
 /* On-photo text is visible at rest. The script fades and lifts it with the scroll. */
 .ink,.date-side,.leader{will-change:transform,opacity}
 .cafe-btn:focus-visible{opacity:1!important;filter:none!important}
@@ -128,11 +105,7 @@ button,input,select{font-variant-numeric:inherit}
 .greet .divider{margin:12px auto 0}
 .greet-plain{padding:56px 30px 48px}
 .greet-text{font-family:"Cormorant Garamond",serif!important;font-style:italic;font-weight:500;font-size:27px!important;line-height:1.4!important;color:var(--ink)!important}
-.greet-text .gl{display:inline-block;transition:opacity .9s ease,transform .9s cubic-bezier(.22,1,.36,1),filter .9s ease}
-.reveal.will .greet-text .gl{opacity:0;transform:translateY(14px);filter:blur(5px)}
-.reveal.in .greet-text .gl:nth-of-type(1){transition-delay:.15s}
-.reveal.in .greet-text .gl:nth-of-type(2){transition-delay:.32s}
-.reveal.in .greet-text .gl:nth-of-type(3){transition-delay:.49s}
+.greet-text .gl{display:inline-block}
 /* Sections — one consistent spacing rhythm down the whole page:
    text sections breathe with generous padding, photo cards carry
    their own 30px margins, so no two blocks ever touch edge-to-edge */
@@ -148,15 +121,6 @@ button,input,select{font-variant-numeric:inherit}
 .count b{font-family:"Cormorant Garamond",serif;font-size:33px;font-weight:600;display:block;line-height:1;font-variant-numeric:lining-nums tabular-nums;transform-origin:50% 100%}
 @keyframes cdRoll{0%{opacity:0;transform:translateY(-58%) rotateX(52deg)}100%{opacity:1;transform:translateY(0) rotateX(0)}}
 .count b.tick{animation:cdRoll .55s cubic-bezier(.22,1,.36,1)}
-/* Staggered children inside revealed sections (countdown cells only —
-   interactive controls are never pre-hidden, so they stay operable
-   regardless of reveal state) */
-.reveal .count div{transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
-.reveal.will .count div{opacity:0;transform:translateY(16px)}
-.reveal.in .count div{opacity:1;transform:none}
-.reveal.in .count div:nth-child(2){transition-delay:.08s}
-.reveal.in .count div:nth-child(3){transition-delay:.16s}
-.reveal.in .count div:nth-child(4){transition-delay:.24s}
 .count span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-text);display:block;margin-top:6px}
 /* Date photo: Emily's design. Keep the gold line, the dot and the text where they are. */
 .date-side{position:absolute;text-align:right;font-family:"Oswald",sans-serif;font-weight:500;line-height:1.5;text-transform:uppercase;letter-spacing:.18em;text-shadow:0 1px 3px rgba(60,50,40,.4),0 0 14px rgba(60,50,40,.28)}
@@ -181,9 +145,8 @@ button,input,select{font-variant-numeric:inherit}
 .cal-g i{font:500 11px/26px "Jost",sans-serif;letter-spacing:.06em;color:var(--gold-text)}
 .cal-g b{font-weight:500}
 .cal-g .day{position:relative;color:var(--ink);font-weight:600}
-.cal-g svg{position:absolute;left:50%;top:50%;width:42px;height:42px;transform:translate(-50%,-50%);overflow:visible;fill:none;stroke:var(--gold);stroke-width:2.6;stroke-linecap:round;transition:opacity .2s ease .3s}
-.cal-g path{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.1s cubic-bezier(.5,0,.2,1) .3s}
-.cal.wait svg{opacity:0}.cal.wait path{stroke-dashoffset:1}
+.cal-g svg{position:absolute;left:50%;top:50%;width:42px;height:42px;transform:translate(-50%,-50%);overflow:visible;fill:none;stroke:var(--gold);stroke-width:2.6;stroke-linecap:round;opacity:calc(var(--p,1)*9)}
+.cal-g path{stroke-dasharray:1;stroke-dashoffset:calc((1 - var(--p,1))*1px)}
 .sec h2.fact{font-size:29px;font-size:clamp(25px,7.6vw,30px);line-height:1.15;margin:0}
 .sec .gtk-line,.sec .note{text-wrap:balance}
 .sec p.meta{font-weight:400;margin:6px 0 0;max-width:none}
@@ -349,12 +312,11 @@ a.btn.gold{background:var(--gold-btn);border-color:var(--gold-btn);color:#FFF9EE
 .copybtn{width:58px}
 .count span{font-size:9px;letter-spacing:.07em}
 }
-@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal,.reveal-t{opacity:1;transform:none;filter:none}.wall>img,.closing>img,.daisy>img,.cafe>img{scale:1}.names-fill{opacity:1!important;clip-path:none!important}.names-stroke{opacity:0!important;clip-path:none!important}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.wall>img,.closing>img,.daisy>img,.cafe>img{scale:1}.names-fill{opacity:1!important;clip-path:none!important}.names-stroke{opacity:0!important;clip-path:none!important}}
 </style>
 <noscript><style>
 /* No JavaScript: every section and all on-photo text renders fully
    visible and static — animation only ever enhances, never gates. */
-.reveal,.reveal-t,.reveal-x,.pop,.popt,.gl,.count div{opacity:1!important;transform:none!important;filter:none!important}
 .names-fill{opacity:1!important;clip-path:none!important}
 .names-stroke{display:none!important}
 </style></noscript>
@@ -375,15 +337,15 @@ a.btn.gold{background:var(--gold-btn);border-color:var(--gold-btn);color:#FFF9EE
   <main>
 
   <!-- 2 GREETING — clean text on cream -->
-  <section class="sec greet-plain reveal" id="hello">
+  <section class="sec greet-plain" id="hello">
     <p class="greet-text"><span class="gl">With joy, together <span class="nb">with our families,</span></span><br><span class="gl">we invite you to celebrate</span><br><span class="gl">our wedding.</span></p>
     <div class="divider"><span></span></div>
   </section>
 
   <!-- 3 COUNTDOWN -->
-  <section class="sec reveal" style="padding-top:44px">
-    <div class="label pop" style="--pd:.05s">Counting down</div>
-    <h2 class="pop" style="--pd:.16s">Until we say &ldquo;I do&rdquo;</h2>
+  <section class="sec" style="padding-top:44px">
+    <div class="label">Counting down</div>
+    <h2>Until we say &ldquo;I do&rdquo;</h2>
     <div class="count" role="timer" aria-label="Countdown to April 23, 2027">
       <div><b id="cd-d">—</b><span>Days</span></div>
       <div><b id="cd-h">—</b><span>Hours</span></div>
@@ -398,14 +360,14 @@ a.btn.gold{background:var(--gold-btn);border-color:var(--gold-btn);color:#FFF9EE
        the bride, below the chair rail, with the gold rule under
        them; the address lives on the photo now, so the section
        below starts straight with the buttons -->
-  <section class="pt daisy reveal">
+  <section class="pt daisy">
     <img src="assets/date.jpg" width="1280" height="853" loading="lazy" decoding="async" alt="Kyumin in a cream suit with a pink tie and Emily in a pink dress sitting side by side against a cream wall, each holding a white daisy in their mouth">
     <svg class="leader" viewBox="0 0 2048 1365" preserveAspectRatio="none" aria-hidden="true"><polyline points="819,768 980,1017 1990,1017" fill="none" stroke="#C6A86A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle class="ring" cx="819" cy="768" r="10" fill="none" stroke="#C6A86A" stroke-width="4"/><circle cx="819" cy="768" r="8" fill="#C6A86A"/></svg>
     <div class="date-side group" aria-hidden="true"><span class="daterow">04.23.2027</span><span class="venue">Chateau Bellevue</span><span class="addrline"><svg viewBox="0 0 30 30" aria-hidden="true"><g fill="none" stroke="#FAF7F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4,14.5 15,4.5 26,14.5"/><rect x="8" y="13.5" width="14" height="12.5"/><rect x="13" y="19.5" width="4" height="6.5"/></g></svg>708 Nueces St, Austin, TX</span><div class="rule"></div></div>
     <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Friday, April 23, 2027 at Chateau Bellevue, 708 Nueces St, Austin, TX</span>
   </section>
 
-  <section class="sec details reveal-t">
+  <section class="sec details">
     <div class="cal" role="img" aria-label="April 2027, with Friday the 23rd circled"><div class="cal-m">April 2027</div><div class="cal-g"><i>S</i><i>M</i><i>T</i><i>W</i><i>T</i><i>F</i><i>S</i><b style="grid-column:5">1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b><b>10</b><b>11</b><b>12</b><b>13</b><b>14</b><b>15</b><b>16</b><b>17</b><b>18</b><b>19</b><b>20</b><b>21</b><b>22</b><b class="day">23<svg viewBox="0 0 60 60"><path pathLength="1" d="M43 9C27 1 7 11 6 30c-1 17 12 26 27 25 16-1 24-13 22-28C53 13 42 5 26 8"/></svg></b><b>24</b><b>25</b><b>26</b><b>27</b><b>28</b><b>29</b><b>30</b></div></div>
     <h2 class="fact">Friday, April 23, 2027</h2>
     <p class="meta">5:00 PM &middot; Formal attire</p>
@@ -422,7 +384,7 @@ a.btn.gold{background:var(--gold-btn);border-color:var(--gold-btn);color:#FFF9EE
   </section>
 
   <!-- Schedule on the wall -->
-  <section class="pt wall reveal">
+  <section class="pt wall">
     <img src="assets/schedule.jpg" width="1365" height="2047" loading="lazy" decoding="async" alt="Kyumin and Emily playfully posed on a curved staircase beside a tall arched window, with an empty beige wall at the top left">
     <div class="overlay">
       <div class="label ink">The Day</div>
@@ -435,7 +397,7 @@ a.btn.gold{background:var(--gold-btn);border-color:var(--gold-btn);color:#FFF9EE
 
   <!-- 5 RSVP — wide café photo: deadline split across the side wall panels,
        button centered in the open space right above the table -->
-  <section class="pt cafe reveal-x">
+  <section class="pt cafe">
     <img src="assets/cafe.jpg" width="2048" height="1365" loading="lazy" decoding="async" alt="Black-and-white photo of Kyumin and Emily seated at a small round café table, each holding up a teacup, a teapot on the table between them and framed pictures on the wall behind">
     <div class="cafe-side left ink" aria-hidden="true"><span>PLEASE</span><span>RSVP</span></div>
     <div class="cafe-side right ink" aria-hidden="true"><span>MARCH 10,</span><span>2027</span></div>
@@ -444,10 +406,10 @@ a.btn.gold{background:var(--gold-btn);border-color:var(--gold-btn);color:#FFF9EE
 
   <div style="text-align:center;font-family:'Cormorant Garamond',Georgia,serif;font-size:15px;letter-spacing:.02em;text-wrap:balance;color:var(--gold-text);padding:14px 24px 2px;">Please RSVP by March 10, 2027 with your English name — first and last — so we can find you.</div>
 <!-- 6 GALLERY -->
-  <section class="gal reveal-t" id="gallery">
+  <section class="gal" id="gallery">
     <div class="head">
-      <div class="label pop" style="--pd:.05s">Our Gallery</div>
-      <p class="pop" style="color:var(--ink2);font-weight:300;line-height:1.7;margin-top:12px;--pd:.16s">Tap any photo to view it full screen.</p>
+      <div class="label">Our Gallery</div>
+      <p style="color:var(--ink2);font-weight:300;line-height:1.7;margin-top:12px">Tap any photo to view it full screen.</p>
     </div>
     <div class="chips" id="gChips" role="group" aria-label="Jump to a setting"></div>
     <div class="strip" id="gStrip" tabindex="0" role="group" aria-label="Studio photos. Swipe, or use the arrow keys"></div>
@@ -457,9 +419,9 @@ a.btn.gold{background:var(--gold-btn);border-color:var(--gold-btn);color:#FFF9EE
   </section>
 
   <!-- QUIET NOTE — gift line on three deliberate lines, two matched payment rows -->
-  <section class="quiet reveal-t">
-    <p class="quiet-line pop" style="--pd:.05s"><span>No gift could mean more than</span><span>celebrating with you —</span><span>but every kindness is appreciated.</span></p>
-    <div class="quiet-links popt" style="--pd:.2s">
+  <section class="quiet">
+    <p class="quiet-line"><span>No gift could mean more than</span><span>celebrating with you —</span><span>but every kindness is appreciated.</span></p>
+    <div class="quiet-links">
       <div class="pay-row"><span class="pay-label">Venmo</span><a class="pay-handle" href="https://venmo.com/u/kmhan1221" target="_blank" rel="noopener">@kmhan1221</a></div>
       <div class="pay-row"><span class="pay-label">Venmo</span><a class="pay-handle" href="https://venmo.com/u/Emily-Cong" target="_blank" rel="noopener">@Emily-Cong</a></div>
       <div class="pay-row"><span class="pay-label">Zelle</span><span class="pay-handle">Kmhan1221@gmail.com</span><button type="button" class="copybtn" id="zelleCopy" aria-label="Copy the Zelle email address">Copy</button></div>
@@ -467,12 +429,12 @@ a.btn.gold{background:var(--gold-btn);border-color:var(--gold-btn);color:#FFF9EE
   </section>
 
   <!-- 7 CLOSING — the garden waving photo, its only appearance on the page -->
-  <section class="closing reveal-t">
+  <section class="closing">
     <img src="assets/garden.jpg" width="1228" height="819" loading="lazy" decoding="async" alt="Overhead view of Kyumin and Emily waving up from a cobblestone garden courtyard">
     <div class="txt">
-      <div class="big pop" style="--pd:.1s">We can&rsquo;t wait to<br>celebrate with you!</div>
-      <div class="names pop" style="--pd:.26s">Kyumin &amp; Emily</div>
-      <div class="closing-rsvp popt" style="--pd:.4s">
+      <div class="big">We can&rsquo;t wait to<br>celebrate with you!</div>
+      <div class="names">Kyumin &amp; Emily</div>
+      <div class="closing-rsvp">
         <div class="note">Please respond by March 10, 2027</div>
         <a class="btn gold" href="#rsvp" data-rsvp-open>RSVP</a>
         <div class="note" style="margin-top:10px;">Please RSVP with your English name — first and last — so we can find you.</div>
@@ -507,21 +469,6 @@ function setCd(id,v){if(prevCd[id]===v)return;prevCd[id]=v;var el=document.getEl
 function tick(){var diff=Math.max(0,target-Date.now());var d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
  setCd("cd-d",d);setCd("cd-h",String(h).padStart(2,"0"));setCd("cd-m",String(m).padStart(2,"0"));setCd("cd-s",String(s).padStart(2,"0"));}
 tick(); setInterval(tick,1000);
-/* Reveal on scroll — content is visible by default; JS only pre-hides
-   below-fold sections, then reveals them as they come on screen. A resize/scroll
-   re-check guarantees nothing stays hidden in expanded-viewport captures. */
-var revealEls=Array.prototype.slice.call(document.querySelectorAll(".reveal,.reveal-t,.reveal-x"));
-function inReach(el){var r=el.getBoundingClientRect();return r.top<window.innerHeight*.9&&r.bottom>0;}
-var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");e.target.classList.remove("will");io.unobserve(e.target)}})},{rootMargin:"0px 0px -10% 0px"}):null;
-/* Pre-hide ONLY when an IntersectionObserver exists to reveal again —
-   without one (or with reduced motion) every section simply renders
-   fully visible; animation enhances, it never gates visibility. */
-revealEls.forEach(function(el){if(io&&!inReach(el)&&!reduced)el.classList.add("will");});
-revealEls.forEach(function(el){if(io)io.observe(el);});
-function recheck(){revealEls.forEach(function(el){if(el.classList.contains("will")&&inReach(el)){el.classList.add("in");el.classList.remove("will");if(io)io.unobserve(el);}});}
-window.addEventListener("scroll",recheck,{passive:true});
-window.addEventListener("resize",recheck);
-recheck(); setTimeout(recheck,600); setTimeout(recheck,1600);
 /* Parallax — continuous while scrolling, rAF-throttled, transform-only,
    PHOTOS ONLY: no on-photo text ever drifts after it fades in, so the
    calligraphy can never wander onto the couple. Hero photo drifts down
@@ -561,11 +508,13 @@ if(!reduced){
   els.forEach(function(el,i){inks.push({sec:sec,el:el,at:at[i],mid:mid,rise:g[2],blur:g[3],from:g[4][0]-g[5][i],over:g[4][1],ease:170+g[5][i]*2200,a:-1,z:-1});});
  });
  function inkFrame(now){
-  var dt=Math.min(64,Math.max(1,now-inkTime)),vh=window.innerHeight,sec=null,r=null,busy=false; inkTime=now;
+  var dt=Math.min(64,Math.max(1,now-inkTime)),vh=Math.max(window.innerHeight,document.documentElement.clientHeight),sec=null,r=null,busy=false; inkTime=now;
+  var zoomed=window.visualViewport&&visualViewport.scale>1.02; /* a guest who zooms in to read keeps the text */
   inks.forEach(function(k){
    if(k.sec!==sec){sec=k.sec;r=sec.getBoundingClientRect();}
    /* Complete once the photo is centered, or once its text is if the photo is taller than the screen. */
    var c=(r.top+k.at*r.height)/vh,done=.5+(k.at-(r.height<vh?.5:k.mid))*r.height/vh,a=clamp01((Math.max(k.from,done+k.over)-c)/k.over),z=clamp01((c+.04)/.2),step=1-Math.exp(-dt/k.ease);
+   if(zoomed)a=z=1;
    if(k.a<0){k.a=a;k.z=z;}else{k.a+=(a-k.a)*step;k.z+=(z-k.z)*step;}
    if(Math.abs(a-k.a)+Math.abs(z-k.z)<.003){k.a=a;k.z=z;}else busy=true;
    var o=smooth(Math.min(k.a,k.z)),y=(1-smooth(k.a))*k.rise-(1-smooth(k.z))*k.rise*.55,b=(1-o)*k.blur;
@@ -575,12 +524,7 @@ if(!reduced){
   inkBusy=busy; if(busy)requestAnimationFrame(inkFrame);
  }
  function inkWake(){if(!inkBusy){inkBusy=true;inkTime=performance.now();requestAnimationFrame(inkFrame);}}
- window.addEventListener("scroll",inkWake,{passive:true}); window.addEventListener("resize",inkWake); inkWake();
-}
-/* The ring around the 23rd draws once, when the calendar is on screen. */
-if(!reduced&&"IntersectionObserver" in window){
- var cal=document.querySelector(".cal"),calIo=new IntersectionObserver(function(es){if(es[0].isIntersecting){cal.classList.remove("wait");calIo.disconnect();}},{threshold:.6});
- cal.classList.add("wait"); calIo.observe(cal);
+ window.addEventListener("scroll",inkWake,{passive:true}); window.addEventListener("resize",inkWake); if(window.visualViewport)visualViewport.addEventListener("resize",inkWake); inkWake();
 }
 </script>
 <!-- RSVP MODAL: styles -->
@@ -901,6 +845,20 @@ if(!reduced&&"IntersectionObserver" in window){
   if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();start();}},{rootMargin:"900px 0px"});io.observe($("gallery"));}
   else start();
 })();
+</script>
+<script src="assets/follow.js"></script>
+<script>
+if(window.Follow)Follow([
+ [".gl,.sec>.label,.sec>h2:not(.fact)",{rise:.04,blur:4}],
+ [".divider,.wall,.closing",{draw:true}],
+ [".count div",{rise:.05,lag:.1}],
+ [".cal",{rise:.06}],
+ [".cal svg",{draw:true,from:.8}],
+ [".fact,.meta,.gtk-line,.gal .head>*,.gal-crosslink,.quiet-line,.closing .txt>*",{rise:.04}],
+ [".btnrow,.chips,.quiet-links",{rise:.045,floor:.35}],
+ ["#gStrip",{rise:.06}],
+ [".capbar,#thumbs",{rise:.06,by:"#gStrip"}]
+]);
 </script>
 
 </body>
