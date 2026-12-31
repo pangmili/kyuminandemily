@@ -43,7 +43,7 @@ a{color:inherit}
 .btn:active{transform:scale(.97)}
 
 /* ---------- Navigation ---------- */
-.nav{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px);background:rgba(250,247,242,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.nav{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px);background:var(--cream)}
 .nav-in{display:flex;align-items:center;gap:.5rem;max-width:1240px;height:var(--nav);margin:0 auto;padding:0 var(--edge)}
 .mono{font:400 1.65rem/1 var(--script);text-decoration:none;white-space:nowrap;padding:.6rem 0}
 .mono span{color:var(--gold)}
@@ -95,6 +95,9 @@ a{color:inherit}
 @media (min-width:900px) and (max-height:640px){.hero h1{font-size:5.2rem}.count{margin-top:1.6rem}.when{margin:1rem 0 1.3rem}}
 /* Phones held sideways */
 @media (orientation:landscape) and (min-width:540px) and (max-height:500px){
+  .mono{display:none}
+  .links{justify-content:flex-start;margin-left:-.85rem}
+  .links a{padding:0 .85rem}
   .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.6rem;align-items:start;padding-top:.25rem}
   .hero-photo{order:2;height:calc(100vh - var(--nav) - 1rem);height:calc(100svh - var(--nav) - 1rem);min-height:15rem}
   .hero-text{align-self:center;text-align:left}
